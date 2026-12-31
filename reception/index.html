@@ -12,9 +12,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Continuous Floating Rose Petals & Golden Pollen Canvas -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
   <!-- 1. EMBOSSED ENVELOPE & GOLD WAX SEAL INTRO -->
-  <div id="wax-intro" class="wax-intro" role="button" tabindex="0" aria-label="Tap wax seal to open reception invitation">
+  <div id="wax-intro" class="wax-intro" aria-label="Reception envelope introduction">
     <div class="envelope-bg"></div>
+    <div class="envelope-flap-top" aria-hidden="true"></div>
+    <div class="envelope-flap-bottom" aria-hidden="true"></div>
     <svg class="envelope-lines" viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true">
       <line x1="0" y1="0" x2="200" y2="350" stroke="rgba(232,196,122,0.55)" stroke-width="1.5" />
       <line x1="400" y1="0" x2="200" y2="350" stroke="rgba(232,196,122,0.55)" stroke-width="1.5" />
@@ -22,10 +27,11 @@
       <line x1="400" y1="700" x2="200" y2="350" stroke="rgba(232,196,122,0.45)" stroke-width="1.5" />
     </svg>
     <div class="light-burst" aria-hidden="true"></div>
-    <button id="open-seal-btn" class="gold-wax-seal" type="button" aria-label="Open reception invitation">
+    <button id="open-seal-btn" class="gold-wax-seal" type="button" aria-label="Tap wax seal to open reception invitation">
+      <span class="seal-halo" aria-hidden="true"></span>
       <span>C &amp; S</span>
     </button>
-    <p class="tap-seal-hint">Tap the seal to open</p>
+    <p class="tap-seal-hint">Tap the wax seal to open</p>
   </div>
 
   <!-- MAIN RECEPTION INVITATION SHELL -->
@@ -33,14 +39,15 @@
     <!-- 2. FLORAL ARCHWAY & SWANS HERO -->
     <section class="arch-hero" aria-label="Reception Hero">
       <img src="assets/floral-arch.jpg" alt="Floral archway and swans" class="arch-bg-img" />
+      <div class="sunbeam-sweep" aria-hidden="true"></div>
       <div class="arch-overlay">
-        <p class="arch-kicker">Reception Celebration<br /><span>20 · 02 · 2027</span></p>
-        <h1 class="arch-names">
+        <p class="arch-kicker hero-fade">Reception Celebration<br /><span>20 · 02 · 2027</span></p>
+        <h1 class="arch-names hero-fade">
           Chinmay<br />
           <span class="arch-amp">&amp;</span><br />
           Shreya
         </h1>
-        <p class="arch-scroll-cue">Scroll down</p>
+        <p class="arch-scroll-cue hero-fade">Scroll down</p>
       </div>
 
       <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient music">
@@ -50,15 +57,15 @@
 
     <!-- 3. RECEPTION INVITATION & LIVE COUNTDOWN -->
     <section class="invite-intro-section" aria-label="Reception Invitation and Countdown">
-      <h2 class="burgundy-script">Chinmay &amp; Shreya</h2>
-      <p class="invite-lead">warmly invite you to their</p>
-      <p class="invite-formal">
+      <h2 class="burgundy-script reveal-float">Chinmay &amp; Shreya</h2>
+      <p class="invite-lead reveal-float">warmly invite you to their</p>
+      <p class="invite-formal reveal-float">
         Wedding Reception (Swagat Samarambh)<br />
         as we celebrate their new journey together.<br />
-        Hosted by the Pavshettiwar Family.
+        Hosted by the Pabshettiwar Family.
       </p>
 
-      <div class="countdown-block">
+      <div class="countdown-block reveal-float">
         <p class="countdown-heading">The Celebration Begins In</p>
         <div class="countdown-row">
           <div class="cd-box"><span id="cd-days">00</span><small>Days</small></div>
@@ -73,33 +80,33 @@
     </section>
 
     <!-- 4. SCHEDULE OF EVENTS (RECEPTION ONLY) -->
-    <section class="schedule-section" aria-label="Reception Schedule of Events">
-      <h2 class="burgundy-script">Schedule of Events</h2>
+    <section id="rec-schedule" class="schedule-section" aria-label="Reception Schedule of Events">
+      <h2 class="burgundy-script reveal-float">Schedule of Events</h2>
 
       <div class="vertical-timeline">
         <div class="tl-axis" aria-hidden="true"></div>
 
-        <div class="tl-item">
+        <div class="tl-item reveal-tl">
           <span class="tl-time">7:00 PM</span>
           <span class="tl-dot" aria-hidden="true"></span>
           <span class="tl-title">Guest Arrival &amp; Welcome</span>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item reveal-tl">
           <span class="tl-time">7:30 PM</span>
           <span class="tl-dot" aria-hidden="true"></span>
           <span class="tl-title">Grand Entrance of Newlyweds</span>
         </div>
 
-        <div class="tl-rose-divider" aria-hidden="true">✿</div>
+        <div class="tl-rose-divider reveal-rose" aria-hidden="true">✿</div>
 
-        <div class="tl-item">
+        <div class="tl-item reveal-tl">
           <span class="tl-time">8:00 PM</span>
           <span class="tl-dot" aria-hidden="true"></span>
           <span class="tl-title">Blessings &amp; Greetings</span>
         </div>
 
-        <div class="tl-item">
+        <div class="tl-item reveal-tl">
           <span class="tl-time">8:30 PM</span>
           <span class="tl-dot" aria-hidden="true"></span>
           <span class="tl-title">Dinner &amp; Celebrations<br /><small>Till 10:30 PM</small></span>
@@ -109,19 +116,19 @@
 
     <!-- 5. LOCATION — SEASONS 24 BANQUET HALL, WAGHOLI, PUNE -->
     <section class="location-section" aria-label="Reception Location">
-      <h2 class="burgundy-script">Location</h2>
-      <p class="loc-date">Saturday, February 20, 2027 at 7:00 PM – 10:30 PM</p>
-      <p class="loc-address">
+      <h2 class="burgundy-script reveal-float">Location</h2>
+      <p class="loc-date reveal-float">Saturday, February 20, 2027 at 7:00 PM – 10:30 PM</p>
+      <p class="loc-address reveal-float">
         <strong>Seasons 24 Banquet Hall No. 1</strong><br />
-        Opp. Wagheshwar Temple, Pune-Nagar Road, Wagholi, Pune – 412 207<br />
+        Opp. Wagheshwar Temple, Pune-Nagar Road, Wagholi, Pune&nbsp;–&nbsp;412&nbsp;207<br />
         Contact: +91 9881500073 / +91 9561124496
       </p>
 
-      <div class="venue-art-wrap">
+      <div class="venue-art-wrap reveal-scale">
         <img src="assets/venue-watercolor.jpg" alt="Seasons 24 Banquet Hall illustration" class="venue-art-img" />
       </div>
 
-      <div class="map-card">
+      <div class="map-card reveal-float">
         <div class="map-card-top">
           <a
             href="https://www.google.com/maps/search/?api=1&query=Seasons+24+Banquet+Hall+Wagholi+Pune"
@@ -140,6 +147,7 @@
             <path d="M260,0 Q235,55 180,78" stroke="#d8cfc0" stroke-width="4" fill="none" />
           </svg>
           <div class="map-marker">
+            <span class="marker-pulse" aria-hidden="true"></span>
             <span class="marker-dot"></span>
             <span class="marker-name">Seasons 24 Banquet Hall No. 1</span>
           </div>
@@ -150,35 +158,42 @@
 
     <!-- 6. DRESS CODE -->
     <section class="dresscode-section" aria-label="Dress Code">
-      <h2 class="burgundy-script">Dress Code</h2>
-      <p class="dresscode-copy">
+      <h2 class="burgundy-script reveal-float">Dress Code</h2>
+      <p class="dresscode-copy reveal-float">
         We kindly ask guests to adorn Rose Gold, Burgundy, and Warm Ivory tones for the reception celebration.
       </p>
-      <div class="dresscode-art-wrap">
+      <div class="dresscode-art-wrap reveal-scale">
         <img src="assets/dresscode-guests.jpg" alt="Reception attire color palette illustration" class="dresscode-art-img" />
       </div>
     </section>
 
     <!-- 7. CONFIRM YOUR ATTENDANCE — WAX SEAL RSVP -->
     <section class="rsvp-section" aria-label="Confirm Your Attendance">
-      <h2 class="burgundy-script">Confirm Your Attendance</h2>
-      <p class="rsvp-subtitle">
+      <h2 class="burgundy-script reveal-float">Confirm Your Attendance</h2>
+      <p class="rsvp-subtitle reveal-float">
         To help us prepare for a joyful evening, kindly confirm your attendance.
       </p>
 
-      <button id="open-rsvp-modal-btn" class="crimson-wax-seal" type="button" aria-label="Open RSVP form">
+      <button id="open-rsvp-modal-btn" class="crimson-wax-seal reveal-scale" type="button" aria-label="Open RSVP form">
         <span class="seal-title">RSVP</span>
         <span class="seal-sub">Click to reply</span>
       </button>
 
-      <p class="blessings-note">
+      <p class="blessings-note reveal-float">
         Kindly note that no gifts or cash envelopes (Aher) will be accepted — your presence and blessings are all we ask for.
       </p>
 
-      <p class="signoff-text">
+      <p class="signoff-text reveal-float">
         Hope to see you there!<br />
         <strong>Chinmay &amp; Shreya</strong>
       </p>
+
+      <footer class="studio-credit reveal-float">
+        <p class="studio-name">JUVO STUDIOS</p>
+        <a href="https://juvostudios.vercel.app" target="_blank" rel="noopener noreferrer" class="studio-link">
+          https://juvostudios.vercel.app
+        </a>
+      </footer>
     </section>
   </main>
 

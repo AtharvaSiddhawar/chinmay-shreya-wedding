@@ -513,12 +513,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('sparkle-canvas');
   const ctx = canvas.getContext('2d');
   let burstParticles = [];
-  const ambientMotes = Array.from({ length: 28 }, () => ({
+  const ambientMotes = Array.from({ length: 42 }, (_, idx) => ({
     x: Math.random(),
     y: Math.random(),
-    r: Math.random() * 1.6 + 0.5,
-    speedY: -(Math.random() * 0.0005 + 0.0002),
-    alpha: Math.random() * 0.5 + 0.15,
+    r: idx % 3 === 0 ? Math.random() * 3.2 + 2.2 : Math.random() * 1.8 + 0.6,
+    speedY: idx % 3 === 0 ? Math.random() * 0.0007 + 0.0004 : -(Math.random() * 0.0005 + 0.0002),
+    sway: Math.random() * Math.PI * 2,
+    isPetal: idx % 3 === 0,
+    alpha: Math.random() * 0.5 + 0.18,
   }));
 
   function resizeCanvas() {
@@ -546,15 +548,31 @@ document.addEventListener('DOMContentLoaded', () => {
   function animateSparkles() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle floating gold dust motes
+    // Subtle floating gold dust motes & drifting ruby petals
     ambientMotes.forEach((m) => {
       m.y += m.speedY;
+      m.sway += 0.02;
       if (m.y < 0) m.y = 1;
+      if (m.y > 1) m.y = 0;
+
+      const px = m.x * canvas.width + Math.sin(m.sway) * (m.isPetal ? 18 : 6);
+      const py = m.y * canvas.height;
+      ctx.save();
       ctx.globalAlpha = m.alpha;
-      ctx.fillStyle = '#fae9b8';
-      ctx.beginPath();
-      ctx.arc(m.x * canvas.width, m.y * canvas.height, m.r, 0, Math.PI * 2);
-      ctx.fill();
+      if (m.isPetal) {
+        ctx.translate(px, py);
+        ctx.rotate(Math.sin(m.sway) * 0.8);
+        ctx.fillStyle = '#9e1322';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, m.r * 1.4, m.r * 0.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#fae9b8';
+        ctx.beginPath();
+        ctx.arc(px, py, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     });
 
     // Celebration burst particles
