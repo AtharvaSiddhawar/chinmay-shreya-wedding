@@ -1,9 +1,33 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. FLOWY INTERACTIVE VELVET CURTAIN PHYSICS
+  // 1. FLOWY INTERACTIVE VELVET CURTAIN PHYSICS + MUSIC
   const heroStage = document.getElementById('hero-stage');
   const curtainCanvas = document.getElementById('curtain-canvas');
   const curtainCtx = curtainCanvas.getContext('2d');
   const replayCurtainsBtn = document.getElementById('replay-curtains-btn');
+  const bgMusic = document.getElementById('bg-music');
+  const musicToggle = document.getElementById('music-toggle');
+
+  function startMusic() {
+    if (!bgMusic || !bgMusic.paused) return;
+    bgMusic.play().then(() => {
+      musicToggle.classList.add('is-playing');
+      musicToggle.setAttribute('aria-pressed', 'true');
+    }).catch(() => {});
+  }
+
+  musicToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => {
+        musicToggle.classList.add('is-playing');
+        musicToggle.setAttribute('aria-pressed', 'true');
+      }).catch(() => {});
+    } else {
+      bgMusic.pause();
+      musicToggle.classList.remove('is-playing');
+      musicToggle.setAttribute('aria-pressed', 'false');
+    }
+  });
 
   let curtainOpenProgress = 0; // 0 = closed, 1 = fully parted
   let targetOpenProgress = 0;
@@ -53,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function onPointerDown(e) {
+    startMusic();
     if (heroStage.classList.contains('is-open')) return;
     clearTimeout(autoOpenTimer);
     isDragging = true;

@@ -90,11 +90,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   requestAnimationFrame(animatePetals);
 
-  // 2. REAL 3D HINGED-FLAP ENVELOPE & WAX SEAL REVEAL
+  // 2. REAL 3D HINGED-FLAP ENVELOPE & WAX SEAL REVEAL + MUSIC
   const waxIntro = document.getElementById('wax-intro');
   const openSealBtn = document.getElementById('open-seal-btn');
+  const bgMusic = document.getElementById('bg-music');
+  const musicToggle = document.getElementById('music-toggle');
+
+  function startMusic() {
+    if (!bgMusic || !bgMusic.paused) return;
+    bgMusic.play().then(() => {
+      musicToggle.classList.add('is-playing');
+      musicToggle.setAttribute('aria-pressed', 'true');
+    }).catch(() => {});
+  }
 
   function openSealIntro() {
+    startMusic();
     if (waxIntro.classList.contains('is-bursting')) return;
     const rect = openSealBtn.getBoundingClientRect();
     triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 120);
@@ -141,49 +152,17 @@ document.addEventListener('DOMContentLoaded', () => {
     miniCalGrid.appendChild(cell);
   }
 
-  // 5. AMBIENT ROMANTIC MUSIC TOGGLE (Web Audio API)
-  const musicToggle = document.getElementById('music-toggle');
-  let audioCtx = null;
-  let musicInterval = null;
-  let isPlaying = false;
-
-  function playSoftChord() {
-    if (!audioCtx) return;
-    const notes = [261.63, 329.63, 392.0, 493.88];
-    notes.forEach((freq, idx) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      const now = audioCtx.currentTime;
-      gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(0.02, now + 0.6 + idx * 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now + idx * 0.15);
-      osc.stop(now + 3.3);
-    });
-  }
-
+  // 5. MUSIC TOGGLE BUTTON
   musicToggle.addEventListener('click', () => {
-    isPlaying = !isPlaying;
-    musicToggle.classList.toggle('is-playing', isPlaying);
-    musicToggle.setAttribute('aria-pressed', String(isPlaying));
-
-    if (isPlaying) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx && AudioContextClass) {
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      playSoftChord();
-      musicInterval = setInterval(playSoftChord, 3400);
-    } else if (musicInterval) {
-      clearInterval(musicInterval);
-      musicInterval = null;
+    if (bgMusic.paused) {
+      bgMusic.play().then(() => {
+        musicToggle.classList.add('is-playing');
+        musicToggle.setAttribute('aria-pressed', 'true');
+      }).catch(() => {});
+    } else {
+      bgMusic.pause();
+      musicToggle.classList.remove('is-playing');
+      musicToggle.setAttribute('aria-pressed', 'false');
     }
   });
 
