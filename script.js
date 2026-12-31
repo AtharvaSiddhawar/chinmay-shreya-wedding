@@ -6,26 +6,45 @@ document.addEventListener('DOMContentLoaded', () => {
   const replayCurtainsBtn = document.getElementById('replay-curtains-btn');
   const bgMusic = document.getElementById('bg-music');
   const musicToggle = document.getElementById('music-toggle');
+  let userMuted = false;
 
-  function startMusic() {
-    if (!bgMusic || !bgMusic.paused) return;
-    bgMusic.play().then(() => {
+  if (bgMusic) {
+    bgMusic.volume = 0.75;
+    bgMusic.addEventListener('play', () => {
       musicToggle.classList.add('is-playing');
       musicToggle.setAttribute('aria-pressed', 'true');
-    }).catch(() => {});
+    });
+    bgMusic.addEventListener('pause', () => {
+      musicToggle.classList.remove('is-playing');
+      musicToggle.setAttribute('aria-pressed', 'false');
+    });
   }
+
+  function startMusic() {
+    if (!bgMusic || userMuted || !bgMusic.paused) return;
+    const p = bgMusic.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+  }
+
+  // Unlock and play on ANY first tap/click anywhere on the page (until user mutes)
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach((evt) => {
+    document.addEventListener(evt, () => {
+      if (!userMuted && bgMusic && bgMusic.paused) {
+        startMusic();
+      }
+    }, { passive: true });
+  });
 
   musicToggle.addEventListener('click', (e) => {
     e.stopPropagation();
     if (bgMusic.paused) {
-      bgMusic.play().then(() => {
-        musicToggle.classList.add('is-playing');
-        musicToggle.setAttribute('aria-pressed', 'true');
-      }).catch(() => {});
+      userMuted = false;
+      bgMusic.play().catch(() => {});
     } else {
+      userMuted = true;
       bgMusic.pause();
-      musicToggle.classList.remove('is-playing');
-      musicToggle.setAttribute('aria-pressed', 'false');
     }
   });
 
