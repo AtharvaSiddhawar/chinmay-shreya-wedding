@@ -48,6 +48,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Pause music immediately when leaving, minimizing, or closing the tab/app
+  const stopMusicOnLeave = () => {
+    if (bgMusic && !bgMusic.paused) {
+      bgMusic.pause();
+    }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopMusicOnLeave();
+  });
+  window.addEventListener('pagehide', stopMusicOnLeave);
+  window.addEventListener('beforeunload', stopMusicOnLeave);
+
   let curtainOpenProgress = 0; // 0 = closed, 1 = fully parted
   let targetOpenProgress = 0;
   let curtainVelocity = 0;
@@ -78,13 +90,14 @@ document.addEventListener('DOMContentLoaded', () => {
     heroStage.classList.remove('is-open');
   }
 
-  // Auto-part after a brief dramatic pause, or user can drag/tap immediately
-  let autoOpenTimer = setTimeout(openCurtains, 1100);
+  // Auto-part after 2s if not opened manually
+  let autoOpenTimer = setTimeout(openCurtains, 2000);
 
   replayCurtainsBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     clearTimeout(autoOpenTimer);
     closeCurtains();
+    autoOpenTimer = setTimeout(openCurtains, 2000);
   });
 
   function getClientX(e) {
@@ -725,6 +738,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   langToggleBtn.addEventListener('click', () => {
     applyLanguage(currentLang === 'mr' ? 'en' : 'mr');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    clearTimeout(autoOpenTimer);
+    closeCurtains();
+    autoOpenTimer = setTimeout(openCurtains, 2000);
   });
 
   // 7. RSVP FORM (SHARED STORAGE FOR /admin) & RUBY STARDUST SPARKLE FINALE

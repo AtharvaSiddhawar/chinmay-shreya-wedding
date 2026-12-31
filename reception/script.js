@@ -125,6 +125,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   });
 
+  const stopMusicOnLeave = () => {
+    if (bgMusic && !bgMusic.paused) {
+      bgMusic.pause();
+    }
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopMusicOnLeave();
+  });
+  window.addEventListener('pagehide', stopMusicOnLeave);
+  window.addEventListener('beforeunload', stopMusicOnLeave);
+
   function openSealIntro() {
     startMusic();
     if (waxIntro.classList.contains('is-bursting')) return;
