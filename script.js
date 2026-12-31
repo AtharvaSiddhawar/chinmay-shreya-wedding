@@ -656,6 +656,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mapPinLabelEl = document.getElementById('map-pin-label');
   const mapWatermarkEl = document.getElementById('map-city-watermark');
 
+  const venueArchImgEl = document.getElementById('venue-arch-img');
+
   function selectVenue(key) {
     currentVenueKey = key;
     const v = venuesByLang[currentLang][key];
@@ -663,6 +665,11 @@ document.addEventListener('DOMContentLoaded', () => {
     tabPune.classList.toggle('active', key === 'pune');
     tabYavatmal.setAttribute('aria-selected', String(key === 'yavatmal'));
     tabPune.setAttribute('aria-selected', String(key === 'pune'));
+
+    if (venueArchImgEl) {
+      venueArchImgEl.src = key === 'pune' ? 'assets/venue-seasons24.jpg' : 'assets/venue-venetian.jpg';
+      venueArchImgEl.alt = v.name;
+    }
 
     venueNameEl.textContent = v.name;
     venueAddrEl.textContent = v.address;

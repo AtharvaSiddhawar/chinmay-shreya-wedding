@@ -856,7 +856,9 @@ body.is-revealed .arch-scroll-cue.hero-fade { transition-delay: 0.45s; }
 
 .venue-art-img {
   width: 100%;
-  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: center 20%;
   display: block;
   transition: transform 0.8s ease;
 }
