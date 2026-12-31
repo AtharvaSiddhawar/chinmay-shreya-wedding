@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const setEnvelopeOpen = (open) => {
     envelope.classList.toggle('is-open', open);
     envelope.setAttribute('aria-expanded', String(open));
-    toggleEnvelopeBtn.textContent = open ? 'Close the letter' : 'Open the letter';
+    toggleEnvelopeBtn.textContent = open ? 'पत्रिका बंद करा' : 'निमंत्रण पत्रिका उघडा';
   };
 
   const toggleEnvelope = () => {
@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   toggleEnvelopeBtn.addEventListener('click', toggleEnvelope);
 
-  // 4. SAVE THE DATE — 3D PAGE-FLIPPING CALENDAR
+  // 4. SAVE THE DATE — 3D PAGE-FLIPPING CALENDAR (Kept in English)
   const months = [
     { name: 'December', year: 2026, days: 31, startDay: 2, highlights: {} },
     { name: 'January', year: 2027, days: 31, startDay: 5, highlights: {} },
@@ -357,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   ];
 
-  let currentMonthIdx = 0; // Start on Dec 2026 and auto-flip to Feb 2027 when scrolled into view!
+  let currentMonthIdx = 0;
   let calendarAutoFlipped = false;
   const calPage = document.getElementById('calendar-page');
   const calTitle = document.getElementById('cal-month-title');
@@ -452,21 +452,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // 6. VENUE SWITCHER (YAVATMAL WEDDING / PUNE RECEPTION)
   const venues = {
     yavatmal: {
-      name: 'Mayra Hall, Venetian Hotel',
-      address: 'Jamb Chouphuli, Wadgaon Road, Yavatmal – 442301',
+      name: 'मायरा हॉल, वेनेशियन हॉटेल',
+      address: 'जांब चौफुली, वडगाव रोड, यवतमाळ – ४४२३०१',
       maps: 'https://www.google.com/maps/search/?api=1&query=Venetian+Hotel+Wadgaon+Road+Yavatmal',
-      leftInfo: 'Feb 14 (5 PM & 7 PM) & Feb 15 (10:52 AM & 2 PM)',
+      leftInfo: '१४ फेब्रु. (सायं. ५ व ७) व १५ फेब्रु. (सकाळी १०:५२ व दुपारी २)',
       phones: ['+91 9881500073', '+91 9561124496'],
-      pinLabel: 'Mayra Hall, Venetian Hotel',
+      pinLabel: 'मायरा हॉल, वेनेशियन हॉटेल',
       watermark: 'YAVATMAL',
     },
     pune: {
-      name: 'Seasons 24 Banquet Hall No. 1',
-      address: 'Opp. Wagheshwar Temple, Pune-Nagar Road, Wagholi, Pune – 412207',
+      name: 'सिझन्स् २४ बँक्वेट हॉल नं. १',
+      address: 'वाघेश्वर मंदिरासमोर, पुणे-नगर रोड, वाघोली, पुणे – ४१२ २०७',
       maps: 'https://www.google.com/maps/search/?api=1&query=Seasons+24+Banquet+Hall+Wagholi+Pune',
-      leftInfo: 'Saturday, Feb 20, 2027 · 7:00 PM – 10:30 PM',
+      leftInfo: 'शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० ते रात्री १०:३०',
       phones: ['+91 9881500073', '+91 9561124496'],
-      pinLabel: 'Seasons 24 Banquet Hall No. 1',
+      pinLabel: 'सिझन्स् २४ बँक्वेट हॉल नं. १',
       watermark: 'PUNE',
     },
   };
@@ -519,10 +519,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const guests = document.getElementById('guests-count').value;
 
     if (attendance === 'yes') {
-      confirmMessage.textContent = `We are delighted to welcome ${name} (${guests} guest${guests === '1' ? '' : 's'}) for ${eventText}.`;
+      confirmMessage.textContent = `${name} (${guests} पाहुणे) — ${eventText} साठी आपले मनःपूर्वक स्वागत आहे!`;
       triggerSparkleBurst(140);
     } else {
-      confirmMessage.textContent = `Thank you for letting us know, ${name}. You will be missed, and we are grateful for your warm wishes.`;
+      confirmMessage.textContent = `कळविल्याबद्दल धन्यवाद, ${name}. आपल्या शुभाशीर्वादाबद्दल आम्ही आभारी आहोत.`;
     }
 
     rsvpForm.classList.add('hidden');

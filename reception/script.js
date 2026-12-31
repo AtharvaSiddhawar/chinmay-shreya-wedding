@@ -226,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const wishForm = document.getElementById('wish-form');
   const wishesList = document.getElementById('wishes-list');
   const defaultWishes = [
-    { author: 'Pabshettiwar Family', note: 'Wishing Chinmay & Shreya a lifetime of love, laughter, and togetherness!' },
+    { author: 'पबशेट्टीवार परिवार', note: 'Chinmay & Shreya यांना सुख, समृद्धी आणि आनंदी सहजीवनाच्या मनःपूर्वक शुभेच्छा!' },
   ];
 
   function renderWishes(items) {
@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let savedWishes = defaultWishes;
   try {
-    const raw = localStorage.getItem('cs_reception_wishes');
+    const raw = localStorage.getItem('cs_reception_wishes_mr');
     if (raw) savedWishes = JSON.parse(raw);
   } catch (_) {
     savedWishes = defaultWishes;
@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     savedWishes = [{ author, note }, ...savedWishes].slice(0, 6);
     try {
-      localStorage.setItem('cs_reception_wishes', JSON.stringify(savedWishes));
+      localStorage.setItem('cs_reception_wishes_mr', JSON.stringify(savedWishes));
     } catch (_) {
       // Ignore storage quota errors
     }
@@ -293,10 +293,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const guests = document.getElementById('rec-guests').value;
 
     if (attending === 'yes') {
-      recConfirmMsg.textContent = `We are delighted to welcome ${name} (${guests} guest${guests === '1' ? '' : 's'}) to Chinmay & Shreya's Reception on Saturday, 20 February 2027 at Seasons 24 Banquet Hall No. 1, Pune.`;
+      recConfirmMsg.textContent = `${name} (${guests} पाहुणे) — शनिवार, २० फेब्रुवारी २०२७ रोजी सिझन्स् २४ बँक्वेट हॉल नं. १, पुणे येथे स्वागत समारंभास आपले मनःपूर्वक स्वागत आहे!`;
       triggerBurst(window.innerWidth / 2, window.innerHeight / 2, 130);
     } else {
-      recConfirmMsg.textContent = `Thank you for letting us know, ${name}. You will be missed at the reception, and we are grateful for your warm blessings.`;
+      recConfirmMsg.textContent = `कळविल्याबद्दल धन्यवाद, ${name}. आपल्या शुभाशीर्वादाबद्दल आम्ही आभारी आहोत.`;
     }
 
     rsvpForm.classList.add('hidden');
