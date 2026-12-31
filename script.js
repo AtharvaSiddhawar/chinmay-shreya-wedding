@@ -414,13 +414,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderCalendar(false);
 
-  // 5. SCROLL-TRIGGERED REVEALS + AUTO CALENDAR FLIP
+  // 5. SCROLL-TRIGGERED REVEALS (RE-TRIGGERS ON RESCROLL) + AUTO CALENDAR FLIP
   const revealEls = document.querySelectorAll('.reveal-up');
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+        } else {
+          entry.target.classList.remove('is-visible');
         }
       });
     },
@@ -429,19 +431,22 @@ document.addEventListener('DOMContentLoaded', () => {
   revealEls.forEach((el) => observer.observe(el));
 
   const calendarSection = document.getElementById('calendar-section');
+  let calTimers = [];
   const calObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && !calendarAutoFlipped) {
-          calendarAutoFlipped = true;
-          setTimeout(() => {
-            currentMonthIdx = 1;
-            renderCalendar(true);
-          }, 450);
-          setTimeout(() => {
-            currentMonthIdx = 2;
-            renderCalendar(true);
-          }, 1050);
+        if (entry.isIntersecting) {
+          calTimers.forEach(clearTimeout);
+          currentMonthIdx = 0;
+          renderCalendar(false);
+          calTimers = [
+            setTimeout(() => { currentMonthIdx = 1; renderCalendar(true); }, 380),
+            setTimeout(() => { currentMonthIdx = 2; renderCalendar(true); }, 920),
+          ];
+        } else {
+          calTimers.forEach(clearTimeout);
+          currentMonthIdx = 0;
+          renderCalendar(false);
         }
       });
     },
@@ -449,25 +454,187 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   calObserver.observe(calendarSection);
 
-  // 6. VENUE SWITCHER (YAVATMAL WEDDING / PUNE RECEPTION)
-  const venues = {
-    yavatmal: {
-      name: 'मायरा हॉल, वेनेशियन हॉटेल',
-      address: 'जांब चौफुली, वडगाव रोड, यवतमाळ – ४४२३०१',
-      maps: 'https://www.google.com/maps/search/?api=1&query=Venetian+Hotel+Wadgaon+Road+Yavatmal',
-      leftInfo: '१४ फेब्रु. (सायं. ५ व ७) व १५ फेब्रु. (सकाळी १०:५२ व दुपारी २)',
-      phones: ['+91 9881500073', '+91 9561124496'],
-      pinLabel: 'मायरा हॉल, वेनेशियन हॉटेल',
-      watermark: 'YAVATMAL',
+  // 6. VENUE SWITCHER + LANGUAGE TOGGLE (MR <-> EN)
+  let currentLang = 'mr';
+  let currentVenueKey = 'yavatmal';
+
+  const i18n = {
+    mr: {
+      heroKicker: 'सहकुटुंब सहपरिवार निमंत्रण',
+      heroSubtitle: 'यांच्या शुभविवाहास आपली स्नेहपूर्ण उपस्थिती प्रार्थनीय आहे',
+      heroVenue: 'मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ',
+      curtainHint: 'पडदे उघडण्यासाठी ओढा किंवा टॅप करा',
+      replayBtn: 'पुन्हा पहा',
+      letterSalutation: 'सप्रेम नमस्कार,',
+      letterBody1: 'विवाह एक बंधन, बंधनातच जीवन खरे, जीवनात हवे प्रेम, प्रेमात वात्सल्य हवे... एकवटण्यास तुमच्या आशीर्वादाची साक्ष हवी आणि त्यासाठी आपली स्नेहपूर्ण उपस्थिती अवश्य असावी ही विनंती.',
+      groomParents: 'सौ. प्रतिभा व श्री. अजय विजय पबशेट्टीवार यांचे सुपुत्र',
+      groomGrand: '(कै. विजय बाबुराव पबशेट्टीवार यांचा नातू · चंदननगर, खराडी, पुणे – १४)',
+      brideParents: 'सौ. विशाखा व श्री. लक्ष्मीकांत पांडुरंग उत्तरवार यांची द्वितीय कन्या',
+      brideGrand: '(कै. पांडुरंग सा. उत्तरवार यांची नात · यवतमाळ)',
+      letterBody2: 'यांच्या शुभमंगल सोहळ्यास सहकुटुंब उपस्थित राहून वधू-वरास शुभाशीर्वाद द्यावेत, ही नम्र विनंती.',
+      letterSignoff: 'आपले स्नेहांकित, समस्त पबशेट्टीवार व उत्तरवार परिवार',
+      calSub: 'शुभ दिवसाची नोंद ठेवा',
+      leg14: '14 · सिमंत पूजन व संगीत',
+      leg15: '15 · शुभविवाह',
+      leg20: '20 · स्वागत समारंभ',
+      bannerDate: 'सोमवार, १५ फेब्रुवारी २०२७',
+      bannerSub: 'शुभमुहूर्त: सकाळी १० वा. ५२ मि.',
+      schedTitle: 'शुभ सोहळा',
+      schedSub: 'विवाह कार्यक्रमाचे वेळापत्रक',
+      ev1Day: 'रविवार, १४ फेब्रु.',
+      ev1Time: 'सायं. ५:००',
+      ev1Name: 'सिमंत पूजन',
+      ev2Day: 'रविवार, १४ फेब्रु.',
+      ev2Time: 'सायं. ७:००',
+      ev2Name: 'संगीत',
+      ev3Day: 'सोमवार, १५ फेब्रु.',
+      ev3Time: 'सकाळी १०:५२',
+      ev3Name: 'शुभविवाह (मुहूर्त)',
+      ev4Day: 'सोमवार, १५ फेब्रु.',
+      ev4Time: 'दुपारी २:००',
+      ev4Name: 'सप्तपदी',
+      evYavatmalPlace: 'मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ',
+      ev5Day: 'शनिवार, २० फेब्रु.',
+      ev5Time: 'सायं. ७:००',
+      ev5Name: 'स्वागत समारंभ (रिसेप्शन)',
+      ev5Place: 'सिझन्स् २४ बँक्वेट हॉल नं. १, वाघोली, पुणे · रात्री १०:३० पर्यंत',
+      whereTitle: 'स्थळ',
+      tabYavatmal: 'विवाह · यवतमाळ',
+      tabPune: 'स्वागत समारंभ · पुणे',
+      dirBtn: 'दिशा पहा (Google Maps)',
+      infoCeremony: 'सोहळा',
+      infoContact: 'संपर्क',
+      replyBtn: 'निमंत्रणाला उत्तर द्या',
+      attireLine1: 'पोशाख: पारंपारिक भारतीय किंवा उत्सवी पोशाख (रुबी, वेल्वेट, शॅम्पेन किंवा सोनेरी रंग).',
+      attireLine2: 'सप्रेम विनंती: कृपया आहेर व भेटवस्तू स्वीकारले जाणार नाहीत — आपली उपस्थिती व शुभाशीर्वाद हीच आमची अमूल्य भेट!',
+      note1Title: 'शुभाशीर्वाद व उपस्थिती',
+      note1Body: 'आपले प्रेम, स्नेह आणि आशीर्वाद हीच आमच्यासाठी सर्वात मोठी भेट आहे. कृपया आहेर व भेटवस्तू आणू नयेत.',
+      note2Title: 'आगमन सूचना',
+      note2Body: 'सोमवार, १५ फेब्रुवारी २०२७ रोजी सकाळी १०:५२ च्या शुभमुहूर्तापूर्वी १५ मिनिटे अगोदर उपस्थित राहण्याची विनंती.',
+      rsvpHeading: 'आपण येणार का?',
+      lblName: 'पूर्ण नाव',
+      lblAttend: 'आपण उपस्थित राहणार का?',
+      optYes: 'होय, आनंदाने उपस्थित राहू',
+      optNo: 'क्षमा असावी, उपस्थित राहू शकत नाही',
+      lblEvents: 'कोणत्या सोहळ्यास येणार?',
+      optBoth: 'यवतमाळ विवाह व पुणे स्वागत समारंभ (दोन्ही)',
+      optWed: 'यवतमाळ विवाह सोहळा (१४–१५ फेब्रुवारी)',
+      optRec: 'पुणे स्वागत समारंभ (२० फेब्रुवारी)',
+      lblGuests: 'पाहुण्यांची संख्या',
+      rsvpSubmit: 'निमंत्रणाला उत्तर पाठवा',
+      confirmThanks: 'धन्यवाद!',
+      rsvpReset: 'माहिती बदला',
+      footerFamilies: 'समस्त पबशेट्टीवार व उत्तरवार परिवार',
     },
-    pune: {
-      name: 'सिझन्स् २४ बँक्वेट हॉल नं. १',
-      address: 'वाघेश्वर मंदिरासमोर, पुणे-नगर रोड, वाघोली, पुणे – ४१२ २०७',
-      maps: 'https://www.google.com/maps/search/?api=1&query=Seasons+24+Banquet+Hall+Wagholi+Pune',
-      leftInfo: 'शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० ते रात्री १०:३०',
-      phones: ['+91 9881500073', '+91 9561124496'],
-      pinLabel: 'सिझन्स् २४ बँक्वेट हॉल नं. १',
-      watermark: 'PUNE',
+    en: {
+      heroKicker: 'Together with their families',
+      heroSubtitle: 'invite you to celebrate their wedding',
+      heroVenue: 'Mayra Hall, Venetian Hotel, Yavatmal',
+      curtainHint: 'Drag or tap to part the curtains',
+      replayBtn: 'Replay curtains',
+      letterSalutation: 'Dear family and friends,',
+      letterBody1: 'Marriage is a sacred bond where two lives unite in love, warmth, and lifelong companionship. With the blessings of our elders and loved ones,',
+      groomParents: 'Son of Mrs. Pratibha & Mr. Ajay Vijay Pabshettiwar',
+      groomGrand: 'Grandson of Late Vijay Baburao Pabshettiwar · Kharadi, Pune',
+      brideParents: 'Daughter of Mrs. Vishakha & Mr. Laxmikant Pandurang Uttarwar',
+      brideGrand: 'Granddaughter of Late Pandurang Sa. Uttarwar · Yavatmal',
+      letterBody2: 'warmly invite you to grace their wedding celebrations with your presence and blessings.',
+      letterSignoff: 'With love, The Pabshettiwar & Uttarwar Families',
+      calSub: 'Turn the pages to our day',
+      leg14: '14 · Simant Pujan & Sangeet',
+      leg15: '15 · Shubh Vivah',
+      leg20: '20 · Pune Reception',
+      bannerDate: 'Monday, 15 February 2027',
+      bannerSub: 'Shubh Vivah Muhurat at 10:52 AM',
+      schedTitle: 'The Celebrations',
+      schedSub: 'How our wedding festivities will unfold',
+      ev1Day: 'Sun, Feb 14',
+      ev1Time: '5:00 PM',
+      ev1Name: 'Simant Pujan',
+      ev2Day: 'Sun, Feb 14',
+      ev2Time: '7:00 PM',
+      ev2Name: 'Sangeet',
+      ev3Day: 'Mon, Feb 15',
+      ev3Time: '10:52 AM',
+      ev3Name: 'Shubh Vivah (Muhurat)',
+      ev4Day: 'Mon, Feb 15',
+      ev4Time: '2:00 PM',
+      ev4Name: 'Saptapadi',
+      evYavatmalPlace: 'Mayra Hall, Venetian Hotel, Yavatmal',
+      ev5Day: 'Sat, Feb 20',
+      ev5Time: '7:00 PM',
+      ev5Name: 'Reception (Swagat Samarambh)',
+      ev5Place: 'Seasons 24 Banquet Hall No. 1, Wagholi, Pune · Till 10:30 PM',
+      whereTitle: 'Where',
+      tabYavatmal: 'Wedding · Yavatmal',
+      tabPune: 'Reception · Pune',
+      dirBtn: 'Get directions',
+      infoCeremony: 'Ceremony',
+      infoContact: 'Contact',
+      replyBtn: 'Reply to the invitation',
+      attireLine1: 'For Guests: Traditional Indian Festive or Formal Attire in rich tones of ruby, velvet, champagne, or gold.',
+      attireLine2: 'Blessings Only: Kindly note that no gifts or cash envelopes (Aher) will be accepted.',
+      note1Title: 'Blessings & Presence',
+      note1Body: 'Your love, warmth, and blessings are the greatest gifts we could ask for. Kindly note that no Aher or gifts will be accepted.',
+      note2Title: 'Arrival Note',
+      note2Body: 'We warmly encourage arriving 15 minutes prior to the Shubh Vivah Muhurat at 10:52 AM on Monday, 15 February 2027.',
+      rsvpHeading: 'Will you join us?',
+      lblName: 'Full Name',
+      lblAttend: 'Will you be attending?',
+      optYes: 'Joyfully accepts',
+      optNo: 'Regretfully declines',
+      lblEvents: 'Celebrations Attending',
+      optBoth: 'Both Yavatmal Wedding & Pune Reception',
+      optWed: 'Yavatmal Wedding (Feb 14–15)',
+      optRec: 'Pune Reception (Feb 20)',
+      lblGuests: 'Number of Guests',
+      rsvpSubmit: 'Reply to the invitation',
+      confirmThanks: 'Thank You!',
+      rsvpReset: 'Update response',
+      footerFamilies: 'Pabshettiwar & Uttarwar Families',
+    },
+  };
+
+  const venuesByLang = {
+    mr: {
+      yavatmal: {
+        name: 'मायरा हॉल, वेनेशियन हॉटेल',
+        address: 'जांब चौफुली, वडगाव रोड, यवतमाळ – ४४२३०१',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Venetian+Hotel+Wadgaon+Road+Yavatmal',
+        leftInfo: '१४ फेब्रु. (सायं. ५ व ७) व १५ फेब्रु. (सकाळी १०:५२ व दुपारी २)',
+        phones: ['+91 9881500073', '+91 9561124496'],
+        pinLabel: 'मायरा हॉल, वेनेशियन हॉटेल',
+        watermark: 'YAVATMAL',
+      },
+      pune: {
+        name: 'सिझन्स् २४ बँक्वेट हॉल नं. १',
+        address: 'वाघेश्वर मंदिरासमोर, पुणे-नगर रोड, वाघोली, पुणे – ४१२ २०७',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Seasons+24+Banquet+Hall+Wagholi+Pune',
+        leftInfo: 'शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० ते रात्री १०:३०',
+        phones: ['+91 9881500073', '+91 9561124496'],
+        pinLabel: 'सिझन्स् २४ बँक्वेट हॉल नं. १',
+        watermark: 'PUNE',
+      },
+    },
+    en: {
+      yavatmal: {
+        name: 'Mayra Hall, Venetian Hotel',
+        address: 'Jamb Chouphuli, Wadgaon Road, Yavatmal – 442301',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Venetian+Hotel+Wadgaon+Road+Yavatmal',
+        leftInfo: 'Feb 14 (5 PM & 7 PM) & Feb 15 (10:52 AM & 2 PM)',
+        phones: ['+91 9881500073', '+91 9561124496'],
+        pinLabel: 'Mayra Hall, Venetian Hotel',
+        watermark: 'YAVATMAL',
+      },
+      pune: {
+        name: 'Seasons 24 Banquet Hall No. 1',
+        address: 'Opp. Wagheshwar Temple, Pune-Nagar Road, Wagholi, Pune – 412207',
+        maps: 'https://www.google.com/maps/search/?api=1&query=Seasons+24+Banquet+Hall+Wagholi+Pune',
+        leftInfo: 'Saturday, Feb 20, 2027 · 7:00 PM – 10:30 PM',
+        phones: ['+91 9881500073', '+91 9561124496'],
+        pinLabel: 'Seasons 24 Banquet Hall No. 1',
+        watermark: 'PUNE',
+      },
     },
   };
 
@@ -482,7 +649,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const mapWatermarkEl = document.getElementById('map-city-watermark');
 
   function selectVenue(key) {
-    const v = venues[key];
+    currentVenueKey = key;
+    const v = venuesByLang[currentLang][key];
     tabYavatmal.classList.toggle('active', key === 'yavatmal');
     tabPune.classList.toggle('active', key === 'pune');
     tabYavatmal.setAttribute('aria-selected', String(key === 'yavatmal'));
@@ -504,25 +672,71 @@ document.addEventListener('DOMContentLoaded', () => {
   tabYavatmal.addEventListener('click', () => selectVenue('yavatmal'));
   tabPune.addEventListener('click', () => selectVenue('pune'));
 
-  // 7. RSVP FORM & RUBY STARDUST SPARKLE FINALE
+  const langToggleBtn = document.getElementById('lang-toggle');
+  function applyLanguage(lang) {
+    currentLang = lang;
+    const dict = i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    const isOpen = envelope.classList.contains('is-open');
+    toggleEnvelopeBtn.textContent = lang === 'en'
+      ? (isOpen ? 'Close the letter' : 'Open the letter')
+      : (isOpen ? 'पत्रिका बंद करा' : 'निमंत्रण पत्रिका उघडा');
+    document.getElementById('guest-name').placeholder = lang === 'en' ? 'Enter your full name' : 'आपले पूर्ण नाव लिहा';
+    langToggleBtn.querySelector('span').textContent = lang === 'en' ? 'मराठी' : 'English';
+    selectVenue(currentVenueKey);
+  }
+
+  langToggleBtn.addEventListener('click', () => {
+    applyLanguage(currentLang === 'mr' ? 'en' : 'mr');
+  });
+
+  // 7. RSVP FORM (SHARED STORAGE FOR /admin) & RUBY STARDUST SPARKLE FINALE
   const rsvpForm = document.getElementById('rsvp-form');
   const rsvpConfirm = document.getElementById('rsvp-confirmation');
   const confirmMessage = document.getElementById('confirm-message');
   const rsvpResetBtn = document.getElementById('rsvp-reset-btn');
+
+  function saveSharedRsvp(entry) {
+    try {
+      const existing = JSON.parse(localStorage.getItem('cs_all_rsvps') || '[]');
+      existing.unshift(entry);
+      localStorage.setItem('cs_all_rsvps', JSON.stringify(existing));
+    } catch (_) {
+      // Ignore storage quota errors
+    }
+  }
 
   rsvpForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('guest-name').value.trim();
     const attendance = document.getElementById('attendance').value;
     const eventsSelect = document.getElementById('events');
+    const eventScope = eventsSelect.value; // 'both' | 'yavatmal' | 'pune'
     const eventText = eventsSelect.options[eventsSelect.selectedIndex].text;
-    const guests = document.getElementById('guests-count').value;
+    const guests = Math.max(1, parseInt(document.getElementById('guests-count').value, 10) || 1);
+
+    saveSharedRsvp({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name,
+      attending: attendance,
+      eventScope: attendance === 'yes' ? eventScope : 'none',
+      guests: attendance === 'yes' ? guests : 0,
+      source: 'Wedding Site (/)',
+      createdAt: new Date().toISOString(),
+    });
 
     if (attendance === 'yes') {
-      confirmMessage.textContent = `${name} (${guests} पाहुणे) — ${eventText} साठी आपले मनःपूर्वक स्वागत आहे!`;
+      confirmMessage.textContent = currentLang === 'en'
+        ? `We are delighted to welcome ${name} (${guests} guest${guests === 1 ? '' : 's'}) for ${eventText}.`
+        : `${name} (${guests} पाहुणे) — ${eventText} साठी आपले मनःपूर्वक स्वागत आहे!`;
       triggerSparkleBurst(140);
     } else {
-      confirmMessage.textContent = `कळविल्याबद्दल धन्यवाद, ${name}. आपल्या शुभाशीर्वादाबद्दल आम्ही आभारी आहोत.`;
+      confirmMessage.textContent = currentLang === 'en'
+        ? `Thank you for letting us know, ${name}. You will be missed, and we are grateful for your warm wishes.`
+        : `कळविल्याबद्दल धन्यवाद, ${name}. आपल्या शुभाशीर्वादाबद्दल आम्ही आभारी आहोत.`;
     }
 
     rsvpForm.classList.add('hidden');

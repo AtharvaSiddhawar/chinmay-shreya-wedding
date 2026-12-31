@@ -1321,3 +1321,46 @@ body.is-revealed .arch-scroll-cue.hero-fade { transition-delay: 0.45s; }
   line-height: 1.5;
   color: var(--ink);
 }
+
+.lang-toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 55;
+  overflow: hidden;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 157, 73, 0.75);
+  background: rgba(59, 38, 29, 0.86);
+  backdrop-filter: blur(8px);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  animation: langFloat 3s ease-in-out infinite;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.lang-toggle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 244, 204, 0.35), transparent);
+  animation: pillShimmer 3.5s infinite ease-in-out;
+}
+
+@keyframes langFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.lang-toggle:hover {
+  background: var(--burgundy);
+  transform: scale(1.06);
+}

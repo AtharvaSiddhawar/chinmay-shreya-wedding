@@ -35,6 +35,9 @@
   <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="संगीत चालू किंवा बंद करा">
     <span>♫</span>
   </button>
+  <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language to English">
+    <span>English</span>
+  </button>
 
   <main class="invite-shell">
     <!-- 1. VELVET CURTAIN HERO REVEAL -->
@@ -43,15 +46,15 @@
       <div class="spotlight-floor-glow" aria-hidden="true"></div>
 
       <div class="stage-content">
-        <p class="stage-kicker">सहकुटुंब सहपरिवार निमंत्रण</p>
+        <p class="stage-kicker" data-i18n="heroKicker">सहकुटुंब सहपरिवार निमंत्रण</p>
         <h1 class="couple-title">
           Chinmay<br />
           <span class="amp">&amp;</span><br />
           Shreya
         </h1>
-        <p class="stage-subtitle">यांच्या शुभविवाहास आपली स्नेहपूर्ण उपस्थिती प्रार्थनीय आहे</p>
+        <p class="stage-subtitle" data-i18n="heroSubtitle">यांच्या शुभविवाहास आपली स्नेहपूर्ण उपस्थिती प्रार्थनीय आहे</p>
         <p class="stage-date">15 · 02 · 2027</p>
-        <p class="stage-venue">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
+        <p class="stage-venue" data-i18n="heroVenue">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
       </div>
 
       <!-- Seamless Couple on Spotlight Stage -->
@@ -67,10 +70,10 @@
       <canvas id="curtain-canvas" class="curtain-canvas" aria-hidden="true"></canvas>
 
       <div id="curtain-hint" class="curtain-hint" aria-hidden="true">
-        <span>पडदे उघडण्यासाठी ओढा किंवा टॅप करा</span>
+        <span data-i18n="curtainHint">पडदे उघडण्यासाठी ओढा किंवा टॅप करा</span>
       </div>
 
-      <button id="replay-curtains-btn" class="replay-curtains-btn" type="button" aria-label="पडदे पुन्हा पहा">
+      <button id="replay-curtains-btn" class="replay-curtains-btn" type="button" aria-label="पडदे पुन्हा पहा" data-i18n="replayBtn">
         पुन्हा पहा
       </button>
 
@@ -89,26 +92,26 @@
 
           <article class="letter-card" aria-label="वैयक्तिक निमंत्रण">
             <div class="letter-inner">
-              <p class="letter-salutation">सप्रेम नमस्कार,</p>
-              <p class="letter-body">
+              <p class="letter-salutation" data-i18n="letterSalutation">सप्रेम नमस्कार,</p>
+              <p class="letter-body" data-i18n="letterBody1">
                 विवाह एक बंधन, बंधनातच जीवन खरे, जीवनात हवे प्रेम, प्रेमात वात्सल्य हवे...
                 एकवटण्यास तुमच्या आशीर्वादाची साक्ष हवी आणि त्यासाठी आपली स्नेहपूर्ण उपस्थिती अवश्य असावी ही विनंती.
               </p>
               <p class="letter-lineage">
                 <strong>Chinmay</strong><br />
-                <span>सौ. प्रतिभा व श्री. अजय विजय पबशेट्टीवार यांचे सुपुत्र</span><br />
-                <span class="lineage-sub">(कै. विजय बाबुराव पबशेट्टीवार यांचा नातू · चंदननगर, खराडी, पुणे – १४)</span>
+                <span data-i18n="groomParents">सौ. प्रतिभा व श्री. अजय विजय पबशेट्टीवार यांचे सुपुत्र</span><br />
+                <span class="lineage-sub" data-i18n="groomGrand">(कै. विजय बाबुराव पबशेट्टीवार यांचा नातू · चंदननगर, खराडी, पुणे – १४)</span>
               </p>
               <p class="letter-amp">&amp;</p>
               <p class="letter-lineage">
                 <strong>Shreya</strong><br />
-                <span>सौ. विशाखा व श्री. लक्ष्मीकांत पांडुरंग उत्तरवार यांची द्वितीय कन्या</span><br />
-                <span class="lineage-sub">(कै. पांडुरंग सा. उत्तरवार यांची नात · यवतमाळ)</span>
+                <span data-i18n="brideParents">सौ. विशाखा व श्री. लक्ष्मीकांत पांडुरंग उत्तरवार यांची द्वितीय कन्या</span><br />
+                <span class="lineage-sub" data-i18n="brideGrand">(कै. पांडुरंग सा. उत्तरवार यांची नात · यवतमाळ)</span>
               </p>
-              <p class="letter-body">
+              <p class="letter-body" data-i18n="letterBody2">
                 यांच्या शुभमंगल सोहळ्यास सहकुटुंब उपस्थित राहून वधू-वरास शुभाशीर्वाद द्यावेत, ही नम्र विनंती.
               </p>
-              <p class="letter-signoff">आपले स्नेहांकित, समस्त पबशेट्टीवार व उत्तरवार परिवार</p>
+              <p class="letter-signoff" data-i18n="letterSignoff">आपले स्नेहांकित, समस्त पबशेट्टीवार व उत्तरवार परिवार</p>
             </div>
           </article>
 
@@ -134,7 +137,7 @@
     <!-- 3. SAVE THE DATE — 3D PAGE-FLIPPING CALENDAR (Kept in English) -->
     <section id="calendar-section" class="calendar-section" aria-label="Save the Date Calendar">
       <h2 class="gold-script-heading reveal-up">Save the date</h2>
-      <p class="section-sub reveal-up">शुभ दिवसाची नोंद ठेवा</p>
+      <p class="section-sub reveal-up" data-i18n="calSub">शुभ दिवसाची नोंद ठेवा</p>
 
       <div class="calendar-wrapper reveal-up">
         <!-- Hanging Golden Key Charm -->
@@ -177,9 +180,9 @@
             <div id="cal-grid" class="cal-grid" role="grid" aria-label="Wedding Calendar"></div>
 
             <div class="cal-legend">
-              <span><i class="dot-gold"></i> 14 · सिमंत पूजन व संगीत</span>
-              <span><i class="dot-ruby"></i> 15 · शुभविवाह</span>
-              <span><i class="dot-outline"></i> 20 · स्वागत समारंभ</span>
+              <span><i class="dot-gold"></i> <em data-i18n="leg14">14 · सिमंत पूजन व संगीत</em></span>
+              <span><i class="dot-ruby"></i> <em data-i18n="leg15">15 · शुभविवाह</em></span>
+              <span><i class="dot-outline"></i> <em data-i18n="leg20">20 · स्वागत समारंभ</em></span>
             </div>
           </div>
         </div>
@@ -193,8 +196,8 @@
     <section id="schedule-section" class="parchment-band" aria-label="कार्यक्रमाचे वेळापत्रक">
       <div class="parchment-inner">
         <div class="date-banner reveal-up">
-          <p class="banner-date">सोमवार, १५ फेब्रुवारी २०२७</p>
-          <p class="banner-sub">शुभमुहूर्त: सकाळी १० वा. ५२ मि.</p>
+          <p class="banner-date" data-i18n="bannerDate">सोमवार, १५ फेब्रुवारी २०२७</p>
+          <p class="banner-sub" data-i18n="bannerSub">शुभमुहूर्त: सकाळी १० वा. ५२ मि.</p>
         </div>
 
         <!-- Countdown kept in English -->
@@ -208,62 +211,62 @@
           </div>
         </div>
 
-        <h2 class="ruby-script-heading reveal-up">शुभ सोहळा</h2>
-        <p class="parchment-sub reveal-up">विवाह कार्यक्रमाचे वेळापत्रक</p>
+        <h2 class="ruby-script-heading reveal-up" data-i18n="schedTitle">शुभ सोहळा</h2>
+        <p class="parchment-sub reveal-up" data-i18n="schedSub">विवाह कार्यक्रमाचे वेळापत्रक</p>
 
         <ul class="timeline-list">
           <li class="timeline-row reveal-up">
             <div class="time-col">
-              <span class="time-day">रविवार, १४ फेब्रु.</span>
-              <span class="time-hour">सायं. ५:००</span>
+              <span class="time-day" data-i18n="ev1Day">रविवार, १४ फेब्रु.</span>
+              <span class="time-hour" data-i18n="ev1Time">सायं. ५:००</span>
             </div>
             <div class="event-col">
-              <h3 class="event-name">सिमंत पूजन</h3>
-              <p class="event-place">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
+              <h3 class="event-name" data-i18n="ev1Name">सिमंत पूजन</h3>
+              <p class="event-place" data-i18n="evYavatmalPlace">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
             </div>
           </li>
 
           <li class="timeline-row reveal-up">
             <div class="time-col">
-              <span class="time-day">रविवार, १४ फेब्रु.</span>
-              <span class="time-hour">सायं. ७:००</span>
+              <span class="time-day" data-i18n="ev2Day">रविवार, १४ फेब्रु.</span>
+              <span class="time-hour" data-i18n="ev2Time">सायं. ७:००</span>
             </div>
             <div class="event-col">
-              <h3 class="event-name">संगीत</h3>
-              <p class="event-place">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
+              <h3 class="event-name" data-i18n="ev2Name">संगीत</h3>
+              <p class="event-place" data-i18n="evYavatmalPlace">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
             </div>
           </li>
 
           <li class="timeline-row featured-row reveal-up">
             <div class="time-col">
-              <span class="time-day">सोमवार, १५ फेब्रु.</span>
-              <span class="time-hour">सकाळी १०:५२</span>
+              <span class="time-day" data-i18n="ev3Day">सोमवार, १५ फेब्रु.</span>
+              <span class="time-hour" data-i18n="ev3Time">सकाळी १०:५२</span>
             </div>
             <div class="event-col">
-              <h3 class="event-name">शुभविवाह (मुहूर्त)</h3>
-              <p class="event-place">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
+              <h3 class="event-name" data-i18n="ev3Name">शुभविवाह (मुहूर्त)</h3>
+              <p class="event-place" data-i18n="evYavatmalPlace">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
             </div>
           </li>
 
           <li class="timeline-row reveal-up">
             <div class="time-col">
-              <span class="time-day">सोमवार, १५ फेब्रु.</span>
-              <span class="time-hour">दुपारी २:००</span>
+              <span class="time-day" data-i18n="ev4Day">सोमवार, १५ फेब्रु.</span>
+              <span class="time-hour" data-i18n="ev4Time">दुपारी २:००</span>
             </div>
             <div class="event-col">
-              <h3 class="event-name">सप्तपदी</h3>
-              <p class="event-place">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
+              <h3 class="event-name" data-i18n="ev4Name">सप्तपदी</h3>
+              <p class="event-place" data-i18n="evYavatmalPlace">मायरा हॉल, वेनेशियन हॉटेल, यवतमाळ</p>
             </div>
           </li>
 
           <li class="timeline-row reveal-up">
             <div class="time-col">
-              <span class="time-day">शनिवार, २० फेब्रु.</span>
-              <span class="time-hour">सायं. ७:००</span>
+              <span class="time-day" data-i18n="ev5Day">शनिवार, २० फेब्रु.</span>
+              <span class="time-hour" data-i18n="ev5Time">सायं. ७:००</span>
             </div>
             <div class="event-col">
-              <h3 class="event-name">स्वागत समारंभ (रिसेप्शन)</h3>
-              <p class="event-place">सिझन्स् २४ बँक्वेट हॉल नं. १, वाघोली, पुणे · रात्री १०:३० पर्यंत</p>
+              <h3 class="event-name" data-i18n="ev5Name">स्वागत समारंभ (रिसेप्शन)</h3>
+              <p class="event-place" data-i18n="ev5Place">सिझन्स् २४ बँक्वेट हॉल नं. १, वाघोली, पुणे · रात्री १०:३० पर्यंत</p>
             </div>
           </li>
         </ul>
@@ -274,7 +277,7 @@
 
     <!-- 5. WHERE — VENUE & ILLUSTRATED MAP -->
     <section id="where-section" class="where-section" aria-label="विवाहस्थळ व नकाशा">
-      <h2 class="gold-script-heading reveal-up">स्थळ</h2>
+      <h2 class="gold-script-heading reveal-up" data-i18n="whereTitle">स्थळ</h2>
 
       <div class="venue-arch-wrap reveal-up">
         <img
@@ -285,10 +288,10 @@
       </div>
 
       <div class="venue-tabs reveal-up" role="tablist" aria-label="स्थळ निवडा">
-        <button id="tab-yavatmal" class="venue-tab active" type="button" role="tab" aria-selected="true">
+        <button id="tab-yavatmal" class="venue-tab active" type="button" role="tab" aria-selected="true" data-i18n="tabYavatmal">
           विवाह · यवतमाळ
         </button>
-        <button id="tab-pune" class="venue-tab" type="button" role="tab" aria-selected="false">
+        <button id="tab-pune" class="venue-tab" type="button" role="tab" aria-selected="false" data-i18n="tabPune">
           स्वागत समारंभ · पुणे
         </button>
       </div>
@@ -303,6 +306,7 @@
           href="https://www.google.com/maps/search/?api=1&query=Venetian+Hotel+Wadgaon+Road+Yavatmal"
           target="_blank"
           rel="noopener noreferrer"
+          data-i18n="dirBtn"
         >
           दिशा पहा (Google Maps)
         </a>
@@ -326,16 +330,16 @@
 
         <div class="venue-info-grid">
           <div class="info-box">
-            <h4>सोहळा</h4>
+            <h4 data-i18n="infoCeremony">सोहळा</h4>
             <p id="info-left">१४ फेब्रु. (सायं. ५ व ७) व १५ फेब्रु. (सकाळी १०:५२ व दुपारी २)</p>
           </div>
           <div class="info-box">
-            <h4>संपर्क</h4>
+            <h4 data-i18n="infoContact">संपर्क</h4>
             <p id="info-right">+91 9881500073<br />+91 9561124496</p>
           </div>
         </div>
 
-        <a href="#rsvp-section" class="ruby-cta-btn">निमंत्रणाला उत्तर द्या</a>
+        <a href="#rsvp-section" class="ruby-cta-btn" data-i18n="replyBtn">निमंत्रणाला उत्तर द्या</a>
       </div>
     </section>
 
@@ -344,11 +348,11 @@
       <div class="crest-monogram reveal-up">C &amp; S</div>
 
       <div class="attire-notes reveal-up">
-        <p><strong>पोशाख:</strong> पारंपारिक भारतीय किंवा उत्सवी पोशाख (रुबी, वेल्वेट, शॅम्पेन किंवा सोनेरी रंग).</p>
-        <p><strong>सप्रेम विनंती:</strong> कृपया आहेर व भेटवस्तू स्वीकारले जाणार नाहीत — आपली उपस्थिती व शुभाशीर्वाद हीच आमची अमूल्य भेट!</p>
+        <p data-i18n="attireLine1"><strong>पोशाख:</strong> पारंपारिक भारतीय किंवा उत्सवी पोशाख (रुबी, वेल्वेट, शॅम्पेन किंवा सोनेरी रंग).</p>
+        <p data-i18n="attireLine2"><strong>सप्रेम विनंती:</strong> कृपया आहेर व भेटवस्तू स्वीकारले जाणार नाहीत — आपली उपस्थिती व शुभाशीर्वाद हीच आमची अमूल्य भेट!</p>
       </div>
 
-      <a href="#rsvp-section" class="ruby-cta-btn reveal-up">निमंत्रणाला उत्तर द्या</a>
+      <a href="#rsvp-section" class="ruby-cta-btn reveal-up" data-i18n="replyBtn">निमंत्रणाला उत्तर द्या</a>
 
       <div class="lace-scallop-top" aria-hidden="true"></div>
     </section>
@@ -357,56 +361,56 @@
     <section id="rsvp-section" class="parchment-band rsvp-band" aria-label="उपस्थिती नोंदवा">
       <div class="parchment-inner">
         <div class="notes-block reveal-up">
-          <h3 class="note-heading">शुभाशीर्वाद व उपस्थिती</h3>
-          <p class="note-copy">
+          <h3 class="note-heading" data-i18n="note1Title">शुभाशीर्वाद व उपस्थिती</h3>
+          <p class="note-copy" data-i18n="note1Body">
             आपले प्रेम, स्नेह आणि आशीर्वाद हीच आमच्यासाठी सर्वात मोठी भेट आहे. कृपया आहेर व भेटवस्तू आणू नयेत.
           </p>
 
-          <h3 class="note-heading">आगमन सूचना</h3>
-          <p class="note-copy">
+          <h3 class="note-heading" data-i18n="note2Title">आगमन सूचना</h3>
+          <p class="note-copy" data-i18n="note2Body">
             सोमवार, १५ फेब्रुवारी २०२७ रोजी सकाळी १०:५२ च्या शुभमुहूर्तापूर्वी १५ मिनिटे अगोदर उपस्थित राहण्याची विनंती.
           </p>
         </div>
 
-        <h2 class="ruby-script-heading rsvp-heading reveal-up">आपण येणार का?</h2>
+        <h2 class="ruby-script-heading rsvp-heading reveal-up" data-i18n="rsvpHeading">आपण येणार का?</h2>
 
         <form id="rsvp-form" class="rsvp-form reveal-up">
           <div class="form-field">
-            <label for="guest-name">पूर्ण नाव</label>
+            <label for="guest-name" data-i18n="lblName">पूर्ण नाव</label>
             <input id="guest-name" name="name" type="text" maxlength="80" placeholder="आपले पूर्ण नाव लिहा" required />
           </div>
 
           <div class="form-field">
-            <label for="attendance">आपण उपस्थित राहणार का?</label>
+            <label for="attendance" data-i18n="lblAttend">आपण उपस्थित राहणार का?</label>
             <select id="attendance" name="attendance" required>
-              <option value="yes">होय, आनंदाने उपस्थित राहू</option>
-              <option value="no">क्षमा असावी, उपस्थित राहू शकत नाही</option>
+              <option value="yes" data-i18n="optYes">होय, आनंदाने उपस्थित राहू</option>
+              <option value="no" data-i18n="optNo">क्षमा असावी, उपस्थित राहू शकत नाही</option>
             </select>
           </div>
 
           <div class="form-field">
-            <label for="events">कोणत्या सोहळ्यास येणार?</label>
+            <label for="events" data-i18n="lblEvents">कोणत्या सोहळ्यास येणार?</label>
             <select id="events" name="events">
-              <option value="both">यवतमाळ विवाह व पुणे स्वागत समारंभ (दोन्ही)</option>
-              <option value="yavatmal">यवतमाळ विवाह सोहळा (१४–१५ फेब्रुवारी)</option>
-              <option value="pune">पुणे स्वागत समारंभ (२० फेब्रुवारी)</option>
+              <option value="both" data-i18n="optBoth">यवतमाळ विवाह व पुणे स्वागत समारंभ (दोन्ही)</option>
+              <option value="yavatmal" data-i18n="optWed">यवतमाळ विवाह सोहळा (१४–१५ फेब्रुवारी)</option>
+              <option value="pune" data-i18n="optRec">पुणे स्वागत समारंभ (२० फेब्रुवारी)</option>
             </select>
           </div>
 
           <div class="form-field">
-            <label for="guests-count">पाहुण्यांची संख्या</label>
+            <label for="guests-count" data-i18n="lblGuests">पाहुण्यांची संख्या</label>
             <input id="guests-count" name="guests" type="number" min="1" max="15" value="2" required />
           </div>
 
-          <button id="rsvp-submit-btn" type="submit" class="ruby-cta-btn full-width">
+          <button id="rsvp-submit-btn" type="submit" class="ruby-cta-btn full-width" data-i18n="rsvpSubmit">
             निमंत्रणाला उत्तर पाठवा
           </button>
         </form>
 
         <div id="rsvp-confirmation" class="rsvp-confirmation hidden" role="status">
-          <p class="confirm-script">धन्यवाद!</p>
+          <p class="confirm-script" data-i18n="confirmThanks">धन्यवाद!</p>
           <p id="confirm-message" class="confirm-text"></p>
-          <button id="rsvp-reset-btn" type="button" class="ghost-ruby-btn">माहिती बदला</button>
+          <button id="rsvp-reset-btn" type="button" class="ghost-ruby-btn" data-i18n="rsvpReset">माहिती बदला</button>
         </div>
       </div>
 
@@ -417,7 +421,7 @@
     <footer class="stardust-footer">
       <p class="footer-names">Chinmay &amp; Shreya</p>
       <p class="footer-date">15 · 02 · 2027</p>
-      <p class="footer-families">समस्त पबशेट्टीवार व उत्तरवार परिवार</p>
+      <p class="footer-families" data-i18n="footerFamilies">समस्त पबशेट्टीवार व उत्तरवार परिवार</p>
 
       <!-- JUVO STUDIOS kept in English -->
       <div class="studio-credit">

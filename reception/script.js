@@ -122,13 +122,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   waxIntro.addEventListener('click', openSealIntro);
 
-  // 3. SCROLL-TRIGGERED FLOWY REVEALS + SELF-DRAWING TIMELINE
+  // 3. SCROLL-TRIGGERED FLOWY REVEALS + SELF-DRAWING TIMELINE (RE-TRIGGERS ON RESCROLL)
   const scrollEls = document.querySelectorAll('.reveal-float, .reveal-scale, .reveal-tl, .reveal-rose, #rec-schedule');
   const scrollObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+        } else {
+          entry.target.classList.remove('is-visible');
         }
       });
     },
@@ -136,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   scrollEls.forEach((el) => scrollObserver.observe(el));
 
-  // 4. 3D AUTO-FLIPPING MINI CALENDAR (JAN 2027 -> FEB 2027)
+  // 4. 3D AUTO-FLIPPING MINI CALENDAR (JAN 2027 -> FEB 2027, RE-TRIGGERS ON RESCROLL)
   const miniCalPage = document.getElementById('mini-cal-page');
   const miniCalMonth = document.getElementById('mini-cal-month');
   const miniCalYear = document.getElementById('mini-cal-year');
@@ -162,23 +164,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   renderMiniCal('January', 2027, 5, 31, null);
-  let miniCalFlipped = false;
+  let miniCalTimer = null;
   const miniCalObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && !miniCalFlipped) {
-          miniCalFlipped = true;
-          setTimeout(() => {
+        if (entry.isIntersecting) {
+          clearTimeout(miniCalTimer);
+          renderMiniCal('January', 2027, 5, 31, null);
+          miniCalTimer = setTimeout(() => {
             miniCalPage.classList.add('is-flipping');
             setTimeout(() => {
               renderMiniCal('February', 2027, 1, 28, 20);
               miniCalPage.classList.remove('is-flipping');
             }, 240);
-          }, 420);
+          }, 380);
+        } else {
+          clearTimeout(miniCalTimer);
+          renderMiniCal('January', 2027, 5, 31, null);
         }
       });
     },
-    { threshold: 0.35 }
+    { threshold: 0.3 }
   );
   miniCalObserver.observe(miniCalCard);
 
@@ -194,6 +200,125 @@ document.addEventListener('DOMContentLoaded', () => {
       musicToggle.classList.remove('is-playing');
       musicToggle.setAttribute('aria-pressed', 'false');
     }
+  });
+
+  // 5b. LANGUAGE TOGGLE (MR <-> EN)
+  let currentLang = 'mr';
+  const i18n = {
+    mr: {
+      heroKicker: 'स्वागत समारंभ',
+      scrollCue: 'खाली स्क्रोल करा ↓',
+      eyebrow: 'स्वागत समारंभ',
+      verse: '“सप्तपदीचे सात वचन, सुरु झाला नवा प्रवास, नवदाम्पत्याच्या स्वागतासाठी जमूया आज खास!”',
+      formalInvite: 'समस्त पबशेट्टीवार परिवारातर्फे आपणास स्वागत समारंभास सहकुटुंब उपस्थित राहण्याचे स्नेहपूर्ण निमंत्रण.',
+      calTitle: 'तारीख नोंदवून ठेवा',
+      calSub: 'शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० पासून पुढे',
+      addCalBtn: '+ Google Calendar मध्ये जोडा',
+      schedTitle: 'समारंभाचे वेळापत्रक',
+      schedSub: 'सायंकाळच्या आनंदसोहळ्याची रूपरेषा',
+      t1: 'सायं. ७:००',
+      t1Title: 'स्वागत व अल्पोपहार',
+      t1Sub: 'स्नेहभेट व छायाचित्रण',
+      t2: 'सायं. ७:३०',
+      t2Title: 'भव्य आगमन',
+      t2Sub: 'Chinmay & Shreya यांचे स्वागत',
+      t3: 'रात्री ८:००',
+      t3Title: 'शुभाशीर्वाद व सदिच्छा',
+      t3Sub: 'मंचावर स्नेहीजन व परिवारासमवेत भेट',
+      t4: 'रात्री ८:३०',
+      t4Title: 'स्नेहभोजन व संगीत',
+      t4Sub: 'रात्री १०:३० पर्यंत',
+      locTitle: 'कार्यक्रम स्थळ',
+      locDate: 'शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० ते रात्री १०:३०',
+      locName: 'सिझन्स् २४ बँक्वेट हॉल नं. १',
+      locAddr: 'वाघेश्वर मंदिरासमोर, पुणे-नगर रोड, वाघोली, पुणे – ४१२ २०७',
+      openMaps: 'Google Maps वर पहा ↗',
+      dressTitle: 'पोशाख',
+      dressCopy: 'या आनंददायी सायंकाळसाठी रोझ गोल्ड, बरगंडी आणि आयव्हरी रंगाच्या पोशाखात यावे ही नम्र विनंती.',
+      pal1: 'रोझ गोल्ड',
+      pal2: 'बरगंडी',
+      pal3: 'आयव्हरी',
+      wishTitle: 'शुभेच्छा पाठवा',
+      wishSub: 'नवदाम्पत्यासाठी आपल्या शुभाशीर्वादाचा संदेश लिहा',
+      wishBtn: 'शुभेच्छा पाठवा ✨',
+      rsvpTitle: 'उपस्थिती कळवा',
+      rsvpSub: 'स्वागत समारंभाच्या उत्तम नियोजनासाठी कृपया आपली उपस्थिती कळवा.',
+      sealSub: 'उत्तर देण्यासाठी क्लिक करा',
+      blessingsNote: 'कृपया आहेर व भेटवस्तू स्वीकारले जाणार नाहीत — आपली उपस्थिती व शुभाशीर्वाद हीच आमची अमूल्य भेट!',
+      signoff: 'आपल्या आगमनाची प्रतीक्षा आहे!',
+      lblName: 'आपले पूर्ण नाव',
+      lblAttend: 'आपण उपस्थित राहणार का?',
+      optYes: 'होय, आनंदाने उपस्थित राहू',
+      optNo: 'क्षमा असावी, उपस्थित राहू शकत नाही',
+      lblGuests: 'पाहुण्यांची संख्या',
+      rsvpSubmit: 'निमंत्रणाला उत्तर पाठवा',
+      confirmThanks: 'धन्यवाद!',
+    },
+    en: {
+      heroKicker: 'Reception Celebration',
+      scrollCue: 'Scroll to explore ↓',
+      eyebrow: 'Swagat Samarambh',
+      verse: '“Seven sacred vows of Saptapadi have begun a brand new journey — tonight we gather in joy to welcome the newlyweds!”',
+      formalInvite: 'Together with The Pabshettiwar Family, we warmly invite you to grace our Wedding Reception with your presence and blessings.',
+      calTitle: 'Save the Evening',
+      calSub: 'Saturday, 20 February 2027 · 7:00 PM onwards',
+      addCalBtn: '+ Add to Google Calendar',
+      schedTitle: 'Evening Timeline',
+      schedSub: 'How our celebration unfolds',
+      t1: '7:00 PM',
+      t1Title: 'Warm Welcome & Mocktails',
+      t1Sub: 'Floral foyer greeting & photo moments',
+      t2: '7:30 PM',
+      t2Title: 'Grand Entrance',
+      t2Sub: 'Welcoming Chinmay & Shreya',
+      t3: '8:00 PM',
+      t3Title: 'Blessings & Portraits',
+      t3Sub: 'Stage greetings with family & friends',
+      t4: '8:30 PM',
+      t4Title: 'Royal Dinner & Music',
+      t4Sub: 'Festive feast till 10:30 PM',
+      locTitle: 'The Venue',
+      locDate: 'Saturday, February 20, 2027 · 7:00 PM – 10:30 PM',
+      locName: 'Seasons 24 Banquet Hall No. 1',
+      locAddr: 'Opp. Wagheshwar Temple, Pune-Nagar Road, Wagholi, Pune – 412 207',
+      openMaps: 'Open in Google Maps ↗',
+      dressTitle: 'Dress Code',
+      dressCopy: 'We kindly invite guests to adorn Rose Gold, Burgundy, and Warm Ivory tones for the evening.',
+      pal1: 'Rose Gold',
+      pal2: 'Burgundy',
+      pal3: 'Warm Ivory',
+      wishTitle: 'Send Your Wishes',
+      wishSub: 'Leave a warm blessing for the newlyweds',
+      wishBtn: 'Post Blessing ✨',
+      rsvpTitle: 'Confirm Your Attendance',
+      rsvpSub: 'To help us prepare for a joyful evening, kindly confirm your attendance.',
+      sealSub: 'Click to reply',
+      blessingsNote: 'Kindly note that no gifts or cash envelopes (Aher) will be accepted — your presence and blessings are all we ask for.',
+      signoff: 'Hope to see you there!',
+      lblName: 'Your name',
+      lblAttend: 'Will you be attending?',
+      optYes: 'Accepts with pleasure',
+      optNo: 'Declines with regret',
+      lblGuests: 'Number of Guests Attending',
+      rsvpSubmit: 'Send Confirmation',
+      confirmThanks: 'Thank You!',
+    },
+  };
+
+  const langToggleBtn = document.getElementById('lang-toggle');
+  langToggleBtn.addEventListener('click', () => {
+    currentLang = currentLang === 'mr' ? 'en' : 'mr';
+    const dict = i18n[currentLang];
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.getElementById('wish-author').placeholder = currentLang === 'en' ? 'Your name' : 'आपले नाव';
+    document.getElementById('wish-note').placeholder = currentLang === 'en'
+      ? 'Write a short blessing for Chinmay & Shreya...'
+      : 'Chinmay & Shreya साठी शुभेच्छा संदेश लिहा...';
+    document.getElementById('rec-name').placeholder = currentLang === 'en' ? 'Enter your full name' : 'आपले पूर्ण नाव लिहा';
+    langToggleBtn.querySelector('span').textContent = currentLang === 'en' ? 'मराठी' : 'English';
   });
 
   // 6. LIVE COUNTDOWN TO RECEPTION (20 FEBRUARY 2027, 7:00 PM IST)
@@ -270,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
     triggerBurst(window.innerWidth / 2, window.innerHeight * 0.55, 65);
   });
 
-  // 8. RSVP WAX-SEAL MODAL + BURST
+  // 8. RSVP WAX-SEAL MODAL + SHARED STORAGE FOR /admin + BURST
   const openModalBtn = document.getElementById('open-rsvp-modal-btn');
   const closeModalBtn = document.getElementById('close-rsvp-modal-btn');
   const modalBackdrop = document.getElementById('modal-backdrop');
@@ -286,17 +411,41 @@ document.addEventListener('DOMContentLoaded', () => {
   closeModalBtn.addEventListener('click', closeModal);
   modalBackdrop.addEventListener('click', closeModal);
 
+  function saveSharedRsvp(entry) {
+    try {
+      const existing = JSON.parse(localStorage.getItem('cs_all_rsvps') || '[]');
+      existing.unshift(entry);
+      localStorage.setItem('cs_all_rsvps', JSON.stringify(existing));
+    } catch (_) {
+      // Ignore storage quota errors
+    }
+  }
+
   rsvpForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('rec-name').value.trim();
     const attending = document.querySelector('input[name="rec_attend"]:checked').value;
-    const guests = document.getElementById('rec-guests').value;
+    const guests = Math.max(1, parseInt(document.getElementById('rec-guests').value, 10) || 1);
+
+    saveSharedRsvp({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name,
+      attending,
+      eventScope: attending === 'yes' ? 'pune' : 'none',
+      guests: attending === 'yes' ? guests : 0,
+      source: 'Reception Site (/reception)',
+      createdAt: new Date().toISOString(),
+    });
 
     if (attending === 'yes') {
-      recConfirmMsg.textContent = `${name} (${guests} पाहुणे) — शनिवार, २० फेब्रुवारी २०२७ रोजी सिझन्स् २४ बँक्वेट हॉल नं. १, पुणे येथे स्वागत समारंभास आपले मनःपूर्वक स्वागत आहे!`;
+      recConfirmMsg.textContent = currentLang === 'en'
+        ? `We are delighted to welcome ${name} (${guests} guest${guests === 1 ? '' : 's'}) to Chinmay & Shreya's Reception on Saturday, 20 February 2027 at Seasons 24 Banquet Hall No. 1, Pune.`
+        : `${name} (${guests} पाहुणे) — शनिवार, २० फेब्रुवारी २०२७ रोजी सिझन्स् २४ बँक्वेट हॉल नं. १, पुणे येथे स्वागत समारंभास आपले मनःपूर्वक स्वागत आहे!`;
       triggerBurst(window.innerWidth / 2, window.innerHeight / 2, 130);
     } else {
-      recConfirmMsg.textContent = `कळविल्याबद्दल धन्यवाद, ${name}. आपल्या शुभाशीर्वादाबद्दल आम्ही आभारी आहोत.`;
+      recConfirmMsg.textContent = currentLang === 'en'
+        ? `Thank you for letting us know, ${name}. You will be missed at the reception, and we are grateful for your warm blessings.`
+        : `कळविल्याबद्दल धन्यवाद, ${name}. आपल्या शुभाशीर्वादाबद्दल आम्ही आभारी आहोत.`;
     }
 
     rsvpForm.classList.add('hidden');

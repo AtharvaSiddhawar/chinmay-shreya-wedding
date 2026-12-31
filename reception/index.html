@@ -28,12 +28,17 @@
   <!-- Continuous Floating Rose Petals & Golden Pollen Canvas -->
   <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
-  <!-- Background Music (Blue - Yung Kai Instrumental) -->
+  <!-- Background Music (Karaoke Instrumental) -->
   <audio id="bg-music" loop preload="auto">
     <source src="../assets/blue-yung-kai.mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- 1. FULL-SCREEN 4-TRIANGLE EMBOSSED ENVELOPE & GOLD WAX SEAL INTRO (Recording 2) -->
+  <!-- Top-Left Animated Language Toggle -->
+  <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language to English">
+    <span>English</span>
+  </button>
+
+  <!-- 1. FULL-SCREEN 4-TRIANGLE EMBOSSED ENVELOPE & GOLD WAX SEAL INTRO (No line below seal) -->
   <div id="wax-intro" class="wax-intro" aria-label="स्वागत समारंभ निमंत्रण">
     <div class="env-panel env-panel-top" aria-hidden="true"></div>
     <div class="env-panel env-panel-bottom" aria-hidden="true"></div>
@@ -56,12 +61,10 @@
 
     <div class="light-burst" aria-hidden="true"></div>
 
-    <button id="open-seal-btn" class="gold-wax-seal" type="button" aria-label="निमंत्रण उघडण्यासाठी सीलवर टॅप करा">
+    <button id="open-seal-btn" class="gold-wax-seal" type="button" aria-label="निमंत्रण उघडा">
       <span class="seal-halo" aria-hidden="true"></span>
       <span>C &amp; S</span>
     </button>
-
-    <p class="tap-seal-hint">निमंत्रण उघडण्यासाठी सीलवर टॅप करा</p>
   </div>
 
   <!-- MAIN RECEPTION INVITATION SHELL -->
@@ -71,13 +74,13 @@
       <img src="assets/floral-arch.jpg" alt="Floral archway and swans" class="arch-bg-img" />
       <div class="sunbeam-sweep" aria-hidden="true"></div>
       <div class="arch-overlay">
-        <p class="arch-kicker hero-fade">स्वागत समारंभ<br /><span>20 · 02 · 2027</span></p>
+        <p class="arch-kicker hero-fade"><em data-i18n="heroKicker">स्वागत समारंभ</em><br /><span>20 · 02 · 2027</span></p>
         <h1 class="arch-names hero-fade">
           Chinmay<br />
           <span class="arch-amp">&amp;</span><br />
           Shreya
         </h1>
-        <p class="arch-scroll-cue hero-fade">खाली स्क्रोल करा ↓</p>
+        <p class="arch-scroll-cue hero-fade" data-i18n="scrollCue">खाली स्क्रोल करा ↓</p>
       </div>
 
       <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="संगीत चालू किंवा बंद करा">
@@ -87,15 +90,14 @@
 
     <!-- 3. A NEW BEGINNING — POETIC WELCOME & LIVE COUNTDOWN -->
     <section class="invite-intro-section" aria-label="निमंत्रण व काउंटडाउन">
-      <p class="section-eyebrow reveal-float">स्वागत समारंभ</p>
+      <p class="section-eyebrow reveal-float" data-i18n="eyebrow">स्वागत समारंभ</p>
       <h2 class="burgundy-script reveal-float">Chinmay &amp; Shreya</h2>
-      <p class="invite-verse reveal-float">
-        “सप्तपदीचे सात वचन, सुरु झाला नवा प्रवास,<br />
+      <p class="invite-verse reveal-float" data-i18n="verse">
+        “सप्तपदीचे सात वचन, सुरु झाला नवा प्रवास,
         नवदाम्पत्याच्या स्वागतासाठी जमूया आज खास!”
       </p>
-      <p class="invite-formal reveal-float">
-        <strong>समस्त पबशेट्टीवार परिवारातर्फे</strong> आपणास स्वागत समारंभास
-        सहकुटुंब उपस्थित राहण्याचे स्नेहपूर्ण निमंत्रण.
+      <p class="invite-formal reveal-float" data-i18n="formalInvite">
+        समस्त पबशेट्टीवार परिवारातर्फे आपणास स्वागत समारंभास सहकुटुंब उपस्थित राहण्याचे स्नेहपूर्ण निमंत्रण.
       </p>
 
       <!-- Countdown kept in English -->
@@ -115,8 +117,8 @@
 
     <!-- 4. SAVE THE EVENING — FEBRUARY 2027 MINI CALENDAR (Calendar kept in English) -->
     <section class="calendar-band" aria-label="Save the Evening Calendar">
-      <h2 class="burgundy-script reveal-float">तारीख नोंदवून ठेवा</h2>
-      <p class="band-sub reveal-float">शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० पासून पुढे</p>
+      <h2 class="burgundy-script reveal-float" data-i18n="calTitle">तारीख नोंदवून ठेवा</h2>
+      <p class="band-sub reveal-float" data-i18n="calSub">शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० पासून पुढे</p>
 
       <div class="mini-cal-card reveal-scale" id="rec-cal-card">
         <div class="mini-spiral-rings" aria-hidden="true">
@@ -139,6 +141,7 @@
         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Chinmay+%26+Shreya+Wedding+Reception&dates=20270220T133000Z/20270220T170000Z&details=Swagat+Samarambh+hosted+by+the+Pabshettiwar+Family&location=Seasons+24+Banquet+Hall+No.+1%2C+Wagholi%2C+Pune"
         target="_blank"
         rel="noopener noreferrer"
+        data-i18n="addCalBtn"
       >
         + Google Calendar मध्ये जोडा
       </a>
@@ -146,47 +149,47 @@
 
     <!-- 5. SELF-DRAWING SCHEDULE OF EVENTS (RECEPTION ONLY) -->
     <section id="rec-schedule" class="schedule-section" aria-label="कार्यक्रमाचे वेळापत्रक">
-      <h2 class="burgundy-script reveal-float">समारंभाचे वेळापत्रक</h2>
-      <p class="band-sub reveal-float">सायंकाळच्या आनंदसोहळ्याची रूपरेषा</p>
+      <h2 class="burgundy-script reveal-float" data-i18n="schedTitle">समारंभाचे वेळापत्रक</h2>
+      <p class="band-sub reveal-float" data-i18n="schedSub">सायंकाळच्या आनंदसोहळ्याची रूपरेषा</p>
 
       <div class="vertical-timeline">
         <div class="tl-axis" aria-hidden="true"></div>
 
         <div class="tl-item reveal-tl">
-          <span class="tl-time">सायं. ७:००</span>
+          <span class="tl-time" data-i18n="t1">सायं. ७:००</span>
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-content">
-            <strong>स्वागत व अल्पोपहार</strong>
-            <small>स्नेहभेट व छायाचित्रण</small>
+            <strong data-i18n="t1Title">स्वागत व अल्पोपहार</strong>
+            <small data-i18n="t1Sub">स्नेहभेट व छायाचित्रण</small>
           </div>
         </div>
 
         <div class="tl-item reveal-tl">
-          <span class="tl-time">सायं. ७:३०</span>
+          <span class="tl-time" data-i18n="t2">सायं. ७:३०</span>
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-content">
-            <strong>भव्य आगमन</strong>
-            <small>Chinmay &amp; Shreya यांचे स्वागत</small>
+            <strong data-i18n="t2Title">भव्य आगमन</strong>
+            <small data-i18n="t2Sub">Chinmay &amp; Shreya यांचे स्वागत</small>
           </div>
         </div>
 
         <div class="tl-rose-divider reveal-rose" aria-hidden="true">✿</div>
 
         <div class="tl-item reveal-tl">
-          <span class="tl-time">रात्री ८:००</span>
+          <span class="tl-time" data-i18n="t3">रात्री ८:००</span>
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-content">
-            <strong>शुभाशीर्वाद व सदिच्छा</strong>
-            <small>मंचावर स्नेहीजन व परिवारासमवेत भेट</small>
+            <strong data-i18n="t3Title">शुभाशीर्वाद व सदिच्छा</strong>
+            <small data-i18n="t3Sub">मंचावर स्नेहीजन व परिवारासमवेत भेट</small>
           </div>
         </div>
 
         <div class="tl-item reveal-tl">
-          <span class="tl-time">रात्री ८:३०</span>
+          <span class="tl-time" data-i18n="t4">रात्री ८:३०</span>
           <span class="tl-dot" aria-hidden="true"></span>
           <div class="tl-content">
-            <strong>स्नेहभोजन व संगीत</strong>
-            <small>रात्री १०:३० पर्यंत</small>
+            <strong data-i18n="t4Title">स्नेहभोजन व संगीत</strong>
+            <small data-i18n="t4Sub">रात्री १०:३० पर्यंत</small>
           </div>
         </div>
       </div>
@@ -194,11 +197,11 @@
 
     <!-- 6. LOCATION — SEASONS 24 BANQUET HALL, WAGHOLI, PUNE -->
     <section class="location-section" aria-label="कार्यक्रम स्थळ">
-      <h2 class="burgundy-script reveal-float">कार्यक्रम स्थळ</h2>
-      <p class="loc-date reveal-float">शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० ते रात्री १०:३०</p>
+      <h2 class="burgundy-script reveal-float" data-i18n="locTitle">कार्यक्रम स्थळ</h2>
+      <p class="loc-date reveal-float" data-i18n="locDate">शनिवार, २० फेब्रुवारी २०२७ · सायं. ७:०० ते रात्री १०:३०</p>
       <p class="loc-address reveal-float">
-        <strong>सिझन्स् २४ बँक्वेट हॉल नं. १</strong><br />
-        वाघेश्वर मंदिरासमोर, पुणे-नगर रोड, वाघोली, पुणे&nbsp;–&nbsp;४१२&nbsp;२०७
+        <strong data-i18n="locName">सिझन्स् २४ बँक्वेट हॉल नं. १</strong><br />
+        <span data-i18n="locAddr">वाघेश्वर मंदिरासमोर, पुणे-नगर रोड, वाघोली, पुणे – ४१२ २०७</span>
       </p>
 
       <div class="contact-pills reveal-float">
@@ -217,6 +220,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="open-maps-link"
+            data-i18n="openMaps"
           >
             Google Maps वर पहा ↗
           </a>
@@ -231,7 +235,7 @@
           <div class="map-marker">
             <span class="marker-pulse" aria-hidden="true"></span>
             <span class="marker-dot"></span>
-            <span class="marker-name">सिझन्स् २४ बँक्वेट हॉल नं. १</span>
+            <span class="marker-name" data-i18n="locName">सिझन्स् २४ बँक्वेट हॉल नं. १</span>
           </div>
           <span class="map-city">WAGHOLI · PUNE</span>
         </div>
@@ -240,14 +244,14 @@
 
     <!-- 7. DRESS CODE & ATTIRE PALETTE -->
     <section class="dresscode-section" aria-label="पोशाख">
-      <h2 class="burgundy-script reveal-float">पोशाख</h2>
-      <p class="dresscode-copy reveal-float">
+      <h2 class="burgundy-script reveal-float" data-i18n="dressTitle">पोशाख</h2>
+      <p class="dresscode-copy reveal-float" data-i18n="dressCopy">
         या आनंददायी सायंकाळसाठी रोझ गोल्ड, बरगंडी आणि आयव्हरी रंगाच्या पोशाखात यावे ही नम्र विनंती.
       </p>
       <div class="palette-pills reveal-float" aria-hidden="true">
-        <span class="pal-pill pal-rosegold">रोझ गोल्ड</span>
-        <span class="pal-pill pal-burgundy">बरगंडी</span>
-        <span class="pal-pill pal-ivory">आयव्हरी</span>
+        <span class="pal-pill pal-rosegold" data-i18n="pal1">रोझ गोल्ड</span>
+        <span class="pal-pill pal-burgundy" data-i18n="pal2">बरगंडी</span>
+        <span class="pal-pill pal-ivory" data-i18n="pal3">आयव्हरी</span>
       </div>
       <div class="dresscode-art-wrap reveal-scale">
         <img src="assets/dresscode-guests.jpg" alt="समारंभाचा पोशाख" class="dresscode-art-img" />
@@ -256,13 +260,13 @@
 
     <!-- 8. INTERACTIVE GUESTBOOK & WISHES -->
     <section class="wishes-section" aria-label="शुभेच्छा पाठवा">
-      <h2 class="burgundy-script reveal-float">शुभेच्छा पाठवा</h2>
-      <p class="band-sub reveal-float">नवदाम्पत्यासाठी आपल्या शुभाशीर्वादाचा संदेश लिहा</p>
+      <h2 class="burgundy-script reveal-float" data-i18n="wishTitle">शुभेच्छा पाठवा</h2>
+      <p class="band-sub reveal-float" data-i18n="wishSub">नवदाम्पत्यासाठी आपल्या शुभाशीर्वादाचा संदेश लिहा</p>
 
       <form id="wish-form" class="wish-form reveal-float">
         <input id="wish-author" type="text" maxlength="50" placeholder="आपले नाव" required />
         <input id="wish-note" type="text" maxlength="160" placeholder="Chinmay & Shreya साठी शुभेच्छा संदेश लिहा..." required />
-        <button type="submit" class="wish-submit-btn">शुभेच्छा पाठवा ✨</button>
+        <button type="submit" class="wish-submit-btn" data-i18n="wishBtn">शुभेच्छा पाठवा ✨</button>
       </form>
 
       <div id="wishes-list" class="wishes-list reveal-float"></div>
@@ -270,22 +274,22 @@
 
     <!-- 9. CONFIRM YOUR ATTENDANCE — WAX SEAL RSVP & JUVO STUDIOS -->
     <section class="rsvp-section" aria-label="उपस्थिती निश्चित करा">
-      <h2 class="burgundy-script reveal-float">उपस्थिती कळवा</h2>
-      <p class="rsvp-subtitle reveal-float">
+      <h2 class="burgundy-script reveal-float" data-i18n="rsvpTitle">उपस्थिती कळवा</h2>
+      <p class="rsvp-subtitle reveal-float" data-i18n="rsvpSub">
         स्वागत समारंभाच्या उत्तम नियोजनासाठी कृपया आपली उपस्थिती कळवा.
       </p>
 
       <button id="open-rsvp-modal-btn" class="crimson-wax-seal reveal-scale" type="button" aria-label="उपस्थिती नोंदवा">
         <span class="seal-title">RSVP</span>
-        <span class="seal-sub">उत्तर देण्यासाठी क्लिक करा</span>
+        <span class="seal-sub" data-i18n="sealSub">उत्तर देण्यासाठी क्लिक करा</span>
       </button>
 
-      <p class="blessings-note reveal-float">
+      <p class="blessings-note reveal-float" data-i18n="blessingsNote">
         कृपया आहेर व भेटवस्तू स्वीकारले जाणार नाहीत — आपली उपस्थिती व शुभाशीर्वाद हीच आमची अमूल्य भेट!
       </p>
 
       <p class="signoff-text reveal-float">
-        आपल्या आगमनाची प्रतीक्षा आहे!<br />
+        <span data-i18n="signoff">आपल्या आगमनाची प्रतीक्षा आहे!</span><br />
         <strong>Chinmay &amp; Shreya</strong>
       </p>
 
@@ -307,36 +311,36 @@
     <div id="modal-backdrop" class="modal-backdrop"></div>
     <div class="modal-card">
       <button id="close-rsvp-modal-btn" class="modal-close" type="button" aria-label="बंद करा">&times;</button>
-      <h2 id="rsvp-modal-title" class="burgundy-script modal-heading">उपस्थिती कळवा</h2>
+      <h2 id="rsvp-modal-title" class="burgundy-script modal-heading" data-i18n="rsvpTitle">उपस्थिती कळवा</h2>
 
       <form id="reception-rsvp-form" class="modal-form">
         <div class="field">
-          <label for="rec-name">आपले पूर्ण नाव</label>
+          <label for="rec-name" data-i18n="lblName">आपले पूर्ण नाव</label>
           <input id="rec-name" type="text" maxlength="80" placeholder="आपले पूर्ण नाव लिहा" required />
         </div>
 
         <div class="field">
-          <label>आपण उपस्थित राहणार का?</label>
+          <label data-i18n="lblAttend">आपण उपस्थित राहणार का?</label>
           <label class="radio-row">
             <input type="radio" name="rec_attend" value="yes" checked />
-            <span>होय, आनंदाने उपस्थित राहू</span>
+            <span data-i18n="optYes">होय, आनंदाने उपस्थित राहू</span>
           </label>
           <label class="radio-row">
             <input type="radio" name="rec_attend" value="no" />
-            <span>क्षमा असावी, उपस्थित राहू शकत नाही</span>
+            <span data-i18n="optNo">क्षमा असावी, उपस्थित राहू शकत नाही</span>
           </label>
         </div>
 
         <div class="field">
-          <label for="rec-guests">पाहुण्यांची संख्या</label>
+          <label for="rec-guests" data-i18n="lblGuests">पाहुण्यांची संख्या</label>
           <input id="rec-guests" type="number" min="1" max="15" value="2" required />
         </div>
 
-        <button type="submit" class="modal-submit-btn">निमंत्रणाला उत्तर पाठवा</button>
+        <button type="submit" class="modal-submit-btn" data-i18n="rsvpSubmit">निमंत्रणाला उत्तर पाठवा</button>
       </form>
 
       <div id="rec-confirmation" class="rec-confirmation hidden" role="status">
-        <p class="confirm-script">धन्यवाद!</p>
+        <p class="confirm-script" data-i18n="confirmThanks">धन्यवाद!</p>
         <p id="rec-confirm-msg" class="confirm-msg"></p>
       </div>
     </div>

@@ -1,0 +1,226 @@
+:root {
+  --bg: #180205;
+  --surface: #29050a;
+  --card: #36070f;
+  --gold: #e6c273;
+  --ivory: #fbf4e8;
+  --muted: rgba(251, 244, 232, 0.7);
+  --border: rgba(230, 194, 115, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 0%, #440710 0%, var(--bg) 75%);
+  color: var(--ivory);
+  font-family: 'Montserrat', sans-serif;
+  padding: 28px 16px 48px;
+}
+
+.admin-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.header-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-pill,
+.gold-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-pill {
+  border: 1px solid var(--border);
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gold-btn {
+  border: none;
+  background: var(--gold);
+  color: #240206;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat-val {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.4rem;
+  color: var(--gold);
+  line-height: 1.05;
+}
+
+.stat-card small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ivory);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--gold);
+  color: #240206;
+  font-weight: 600;
+}
+
+#search-input {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ivory);
+  font-size: 0.8rem;
+  min-width: 220px;
+}
+
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(230, 194, 115, 0.12);
+}
+
+th {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.badge-both { background: rgba(230, 194, 115, 0.2); color: var(--gold); }
+.badge-yavatmal { background: rgba(180, 34, 52, 0.35); color: #ffb5be; }
+.badge-pune { background: rgba(92, 164, 120, 0.25); color: #b6f0ca; }
+.badge-none { background: rgba(255, 255, 255, 0.1); color: var(--muted); }
+
+.del-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 140, 140, 0.4);
+  color: #ff9c9c;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.admin-footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.admin-footer a {
+  color: var(--gold);
+}

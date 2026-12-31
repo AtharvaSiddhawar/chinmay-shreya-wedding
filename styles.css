@@ -123,6 +123,8 @@ body {
   position: relative;
   z-index: 3;
   width: 100%;
+  max-width: 280px;
+  padding: 0 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -140,16 +142,16 @@ body {
 }
 
 .stage-kicker {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-style: italic;
   color: var(--gold-light);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   margin-bottom: 6px;
 }
 
 .couple-title {
   font-family: var(--font-script);
-  font-size: clamp(3rem, 11vw, 4.1rem);
+  font-size: clamp(2.9rem, 11vw, 4rem);
   font-weight: 400;
   line-height: 1.04;
   padding-top: 8px;
@@ -168,9 +170,9 @@ body {
 }
 
 .stage-subtitle {
-  font-size: 0.94rem;
-  font-style: italic;
-  color: rgba(251, 244, 232, 0.9);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(251, 244, 232, 0.92);
   margin-bottom: 6px;
 }
 
@@ -1512,5 +1514,48 @@ body {
 @keyframes musicPulse {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(107, 8, 18, 0.55); }
   50% { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(107, 8, 18, 0); }
+}
+
+.lang-toggle {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 46;
+  overflow: hidden;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(249, 231, 178, 0.65);
+  background: rgba(36, 2, 6, 0.82);
+  backdrop-filter: blur(8px);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  animation: langFloat 3s ease-in-out infinite;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.lang-toggle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 245, 205, 0.35), transparent);
+  animation: btnShimmer 3.5s infinite ease-in-out;
+}
+
+@keyframes langFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.lang-toggle:hover {
+  background: var(--ruby-rich);
+  transform: scale(1.06);
 }
 

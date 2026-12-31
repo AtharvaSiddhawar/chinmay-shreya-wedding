@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinmay &amp; Shreya — RSVP Admin Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%236b0812' stroke='%23d6ac54' stroke-width='3'/><text x='32' y='40' font-family='Georgia,serif' font-size='22' fill='%23f9e7b2' text-anchor='middle'>C%26S</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="admin-wrap">
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">Chinmay &amp; Shreya · 2027</p>
+        <h1>RSVP Guest Tracker</h1>
+      </div>
+      <div class="header-links">
+        <a href="../" class="nav-pill">Wedding (/)</a>
+        <a href="../reception/" class="nav-pill">Reception (/reception)</a>
+        <button id="export-csv-btn" type="button" class="gold-btn">Export CSV</button>
+      </div>
+    </header>
+
+    <!-- Mutually Exclusive Category Counts -->
+    <section class="stats-grid" aria-label="Attendance Summary">
+      <div class="stat-card stat-both">
+        <span class="stat-label">Both (Wedding &amp; Reception)</span>
+        <strong id="count-both" class="stat-val">0</strong>
+        <small id="guests-both">0 total guests</small>
+      </div>
+      <div class="stat-card stat-wedding">
+        <span class="stat-label">Only Wedding (Yavatmal)</span>
+        <strong id="count-wedding" class="stat-val">0</strong>
+        <small id="guests-wedding">0 total guests</small>
+      </div>
+      <div class="stat-card stat-reception">
+        <span class="stat-label">Only Reception (Pune)</span>
+        <strong id="count-reception" class="stat-val">0</strong>
+        <small id="guests-reception">0 total guests</small>
+      </div>
+      <div class="stat-card stat-declined">
+        <span class="stat-label">Declined</span>
+        <strong id="count-declined" class="stat-val">0</strong>
+        <small>Regretfully unable</small>
+      </div>
+    </section>
+
+    <!-- Controls: Filter + Search -->
+    <section class="controls-bar">
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="both" type="button">Both</button>
+        <button class="filter-btn" data-filter="yavatmal" type="button">Only Wedding</button>
+        <button class="filter-btn" data-filter="pune" type="button">Only Reception</button>
+        <button class="filter-btn" data-filter="none" type="button">Declined</button>
+      </div>
+      <input id="search-input" type="search" placeholder="Search guest name..." />
+    </section>
+
+    <!-- Guest List Table -->
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Guest Name</th>
+            <th>Category</th>
+            <th>Guests</th>
+            <th>Source</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="rsvp-tbody"></tbody>
+      </table>
+      <p id="empty-state" class="empty-state hidden">No RSVPs recorded yet.</p>
+    </section>
+
+    <footer class="admin-footer">
+      <p>JUVO STUDIOS · <a href="https://juvostudios.vercel.app" target="_blank" rel="noopener noreferrer">https://juvostudios.vercel.app</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
