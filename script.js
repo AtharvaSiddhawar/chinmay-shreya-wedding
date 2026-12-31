@@ -101,57 +101,75 @@ document.addEventListener('DOMContentLoaded', () => {
   function drawVelvetPanel(side, openAmt) {
     const w = curtainCanvas.width;
     const h = curtainCanvas.height;
-    const halfW = w * 0.52;
-    // When openAmt = 1, panel gathers to 17% width at the edge
-    const panelWidth = halfW * (1 - openAmt * 0.82);
-    const pleats = 11;
-    const rows = 26;
+    // Generous 56% width per panel when closed so nothing ever peeks out during breeze sway
+    const halfW = w * 0.56;
+    const panelWidth = halfW * (1 - openAmt * 0.84);
+    const pleats = 12;
+    const rows = 30;
 
     for (let p = 0; p < pleats; p += 1) {
       const t0 = p / pleats;
       const t1 = (p + 1) / pleats;
-      const shade = 0.5 + 0.5 * Math.sin(p * Math.PI * 1.15);
-      const r = Math.round(45 + shade * 85);
-      const g = Math.round(3 + shade * 12);
-      const b = Math.round(8 + shade * 20);
 
-      curtainCtx.beginPath();
-      // Left edge of pleat from top to bottom
+      const leftPoints = [];
+      const rightPoints = [];
+
       for (let row = 0; row <= rows; row += 1) {
         const yNorm = row / rows;
         const y = yNorm * h;
-        const breeze =
-          Math.sin(yNorm * 4.2 - curtainTime * 1.7 + p * 0.7) * (4 + yNorm * 10) +
-          Math.cos(yNorm * 2.4 + curtainTime * 1.1) * (2 + yNorm * 5);
+        // Realistic weighted silk drape: anchored at top (yNorm=0), fluid wave toward hem
+        const weight = Math.pow(yNorm, 1.25);
+        const breezeL =
+          Math.sin(yNorm * 4.5 - curtainTime * 1.8 + p * 0.85) * (1.5 + weight * 11) +
+          Math.cos(yNorm * 2.2 + curtainTime * 1.15 + p * 0.3) * (1 + weight * 5);
+        const breezeR =
+          Math.sin(yNorm * 4.5 - curtainTime * 1.8 + (p + 1) * 0.85) * (1.5 + weight * 11) +
+          Math.cos(yNorm * 2.2 + curtainTime * 1.15 + (p + 1) * 0.3) * (1 + weight * 5);
 
         let touchPush = 0;
         if (pointerRipple > 0.02 && pointerY >= 0) {
           const distY = Math.abs(y - pointerY) / h;
-          if (distY < 0.28) {
-            touchPush = (1 - distY / 0.28) * pointerRipple * 10 * Math.sin(curtainTime * 6 + p);
+          if (distY < 0.3) {
+            touchPush = (1 - distY / 0.3) * pointerRipple * 12 * Math.sin(curtainTime * 5 + p);
           }
         }
 
-        const sway = (breeze + touchPush) * (0.35 + 0.65 * (1 - openAmt * 0.4));
-        const xBase = side === 'left' ? t0 * panelWidth : w - t0 * panelWidth;
-        const x = xBase + sway;
-        if (row === 0) curtainCtx.moveTo(x, y);
-        else curtainCtx.lineTo(x, y);
+        const dampen = 0.4 + 0.6 * (1 - openAmt * 0.35);
+        const swayL = (breezeL + touchPush) * dampen;
+        const swayR = (breezeR + touchPush) * dampen;
+
+        const xBaseL = side === 'left' ? t0 * panelWidth : w - t0 * panelWidth;
+        const xBaseR = side === 'left' ? t1 * panelWidth : w - t1 * panelWidth;
+
+        leftPoints.push({ x: xBaseL + swayL, y });
+        rightPoints.push({ x: xBaseR + swayR, y });
       }
-      // Right edge of pleat from bottom to top
-      for (let row = rows; row >= 0; row -= 1) {
-        const yNorm = row / rows;
-        const y = yNorm * h;
-        const breeze =
-          Math.sin(yNorm * 4.2 - curtainTime * 1.7 + (p + 1) * 0.7) * (4 + yNorm * 10) +
-          Math.cos(yNorm * 2.4 + curtainTime * 1.1) * (2 + yNorm * 5);
-        const sway = breeze * (0.35 + 0.65 * (1 - openAmt * 0.4));
-        const xBase = side === 'left' ? t1 * panelWidth : w - t1 * panelWidth;
-        const x = xBase + sway;
-        curtainCtx.lineTo(x, y);
+
+      // Compute lustrous silk gradient across this pleat
+      const xStart = leftPoints[Math.floor(rows / 2)].x;
+      const xEnd = rightPoints[Math.floor(rows / 2)].x;
+      const grad = curtainCtx.createLinearGradient(xStart, 0, xEnd, 0);
+      const shimmer = 0.5 + 0.5 * Math.sin(curtainTime * 1.4 + p * 1.1);
+      const midR = Math.round(122 + shimmer * 32);
+      const midG = Math.round(10 + shimmer * 8);
+      const midB = Math.round(22 + shimmer * 12);
+
+      grad.addColorStop(0, '#220105');
+      grad.addColorStop(0.28, `rgb(${midR}, ${midG}, ${midB})`);
+      grad.addColorStop(0.5, `rgb(${Math.min(185, midR + 28)}, ${midG + 12}, ${midB + 16})`);
+      grad.addColorStop(0.75, `rgb(${midR}, ${midG}, ${midB})`);
+      grad.addColorStop(1, '#1a0104');
+
+      curtainCtx.beginPath();
+      curtainCtx.moveTo(leftPoints[0].x, leftPoints[0].y);
+      for (let i = 1; i < leftPoints.length; i += 1) {
+        curtainCtx.lineTo(leftPoints[i].x, leftPoints[i].y);
+      }
+      for (let i = rightPoints.length - 1; i >= 0; i -= 1) {
+        curtainCtx.lineTo(rightPoints[i].x, rightPoints[i].y);
       }
       curtainCtx.closePath();
-      curtainCtx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+      curtainCtx.fillStyle = grad;
       curtainCtx.fill();
     }
 
@@ -160,17 +178,25 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let row = 0; row <= rows; row += 1) {
       const yNorm = row / rows;
       const y = yNorm * h;
+      const weight = Math.pow(yNorm, 1.25);
       const breeze =
-        Math.sin(yNorm * 4.2 - curtainTime * 1.7 + pleats * 0.7) * (4 + yNorm * 10) +
-        Math.cos(yNorm * 2.4 + curtainTime * 1.1) * (2 + yNorm * 5);
+        Math.sin(yNorm * 4.5 - curtainTime * 1.8 + pleats * 0.85) * (1.5 + weight * 11) +
+        Math.cos(yNorm * 2.2 + curtainTime * 1.15 + pleats * 0.3) * (1 + weight * 5);
       const xBase = side === 'left' ? panelWidth : w - panelWidth;
-      const x = xBase + breeze * (0.35 + 0.65 * (1 - openAmt * 0.4));
+      const x = xBase + breeze * (0.4 + 0.6 * (1 - openAmt * 0.35));
       if (row === 0) curtainCtx.moveTo(x, y);
       else curtainCtx.lineTo(x, y);
     }
-    curtainCtx.strokeStyle = 'rgba(249, 231, 178, 0.72)';
-    curtainCtx.lineWidth = 3;
+    curtainCtx.strokeStyle = 'rgba(249, 231, 178, 0.78)';
+    curtainCtx.lineWidth = 2.5;
     curtainCtx.stroke();
+
+    // Soft top valance shadow so curtains hang naturally from above
+    const topShadow = curtainCtx.createLinearGradient(0, 0, 0, 70);
+    topShadow.addColorStop(0, 'rgba(10, 0, 2, 0.65)');
+    topShadow.addColorStop(1, 'rgba(10, 0, 2, 0)');
+    curtainCtx.fillStyle = topShadow;
+    curtainCtx.fillRect(0, 0, w, 70);
   }
 
   function animateCurtains() {
@@ -373,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
   );
   revealEls.forEach((el) => observer.observe(el));
 
@@ -394,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.35 }
+    { threshold: 0.25 }
   );
   calObserver.observe(calendarSection);
 
@@ -405,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
       address: 'Jamb Chouphuli, Wadgaon Road, Yavatmal – 442301',
       maps: 'https://www.google.com/maps/search/?api=1&query=Venetian+Hotel+Wadgaon+Road+Yavatmal',
       leftInfo: 'Feb 14 (5 PM & 7 PM) & Feb 15 (10:52 AM & 2 PM)',
-      rightInfo: '+91 9881500073<br />+91 9561124496',
+      phones: ['+91 9881500073', '+91 9561124496'],
       pinLabel: 'Mayra Hall, Venetian Hotel',
       watermark: 'YAVATMAL',
     },
@@ -414,7 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
       address: 'Opp. Wagheshwar Temple, Pune-Nagar Road, Wagholi, Pune – 412207',
       maps: 'https://www.google.com/maps/search/?api=1&query=Seasons+24+Banquet+Hall+Wagholi+Pune',
       leftInfo: 'Saturday, Feb 20, 2027 · 7:00 PM – 10:30 PM',
-      rightInfo: '+91 9881500073<br />+91 9561124496',
+      phones: ['+91 9881500073', '+91 9561124496'],
       pinLabel: 'Seasons 24 Banquet Hall No. 1',
       watermark: 'PUNE',
     },
@@ -441,7 +467,11 @@ document.addEventListener('DOMContentLoaded', () => {
     venueAddrEl.textContent = v.address;
     venueDirEl.href = v.maps;
     infoLeftEl.textContent = v.leftInfo;
-    infoRightEl.innerHTML = v.rightInfo;
+    infoRightEl.textContent = '';
+    v.phones.forEach((phone, idx) => {
+      if (idx > 0) infoRightEl.appendChild(document.createElement('br'));
+      infoRightEl.appendChild(document.createTextNode(phone));
+    });
     mapPinLabelEl.textContent = v.pinLabel;
     mapWatermarkEl.textContent = v.watermark;
   }
