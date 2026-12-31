@@ -28,41 +28,35 @@
   <!-- Continuous Floating Rose Petals & Golden Pollen Canvas -->
   <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
-  <!-- 1. REAL 3D HINGED-FLAP EMBOSSED ENVELOPE INTRO -->
+  <!-- 1. FULL-SCREEN 4-TRIANGLE EMBOSSED ENVELOPE & GOLD WAX SEAL INTRO (Recording 2) -->
   <div id="wax-intro" class="wax-intro" aria-label="Reception envelope introduction">
-    <div class="intro-ambient-glow" aria-hidden="true"></div>
+    <div class="env-panel env-panel-top" aria-hidden="true"></div>
+    <div class="env-panel env-panel-bottom" aria-hidden="true"></div>
+    <div class="env-panel env-panel-left" aria-hidden="true"></div>
+    <div class="env-panel env-panel-right" aria-hidden="true"></div>
 
-    <div id="envelope-3d" class="envelope-3d">
-      <div class="env-back"></div>
+    <svg class="env-gold-seams" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="0" x2="200" y2="400" stroke="url(#seamGold)" stroke-width="2" />
+      <line x1="400" y1="0" x2="200" y2="400" stroke="url(#seamGold)" stroke-width="2" />
+      <line x1="0" y1="800" x2="200" y2="400" stroke="url(#seamGold)" stroke-width="2" />
+      <line x1="400" y1="800" x2="200" y2="400" stroke="url(#seamGold)" stroke-width="2" />
+      <defs>
+        <linearGradient id="seamGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(243,220,159,0.25)" />
+          <stop offset="50%" stop-color="rgba(243,220,159,0.85)" />
+          <stop offset="100%" stop-color="rgba(243,220,159,0.25)" />
+        </linearGradient>
+      </defs>
+    </svg>
 
-      <!-- Inner Sliding Ivory Invitation Card -->
-      <div class="env-letter-peek">
-        <p class="peek-kicker">Swagat Samarambh</p>
-        <p class="peek-names">Chinmay &amp; Shreya</p>
-        <p class="peek-date">20 · 02 · 2027 · PUNE</p>
-      </div>
+    <div class="light-burst" aria-hidden="true"></div>
 
-      <!-- Left, Right & Bottom Envelope Folds -->
-      <div class="env-fold-left" aria-hidden="true"></div>
-      <div class="env-fold-right" aria-hidden="true"></div>
-      <div class="env-fold-bottom" aria-hidden="true"></div>
+    <button id="open-seal-btn" class="gold-wax-seal" type="button" aria-label="Tap wax seal to open reception invitation">
+      <span class="seal-halo" aria-hidden="true"></span>
+      <span>C &amp; S</span>
+    </button>
 
-      <!-- Real 3D Hinged Top Triangular Flap -->
-      <div id="env-top-flap" class="env-top-flap">
-        <div class="flap-front">
-          <div class="flap-border"></div>
-        </div>
-        <div class="flap-back"></div>
-        <button id="open-seal-btn" class="gold-wax-seal" type="button" aria-label="Tap wax seal to open reception invitation">
-          <span class="seal-halo" aria-hidden="true"></span>
-          <span>C &amp; S</span>
-        </button>
-      </div>
-
-      <div class="light-burst" aria-hidden="true"></div>
-    </div>
-
-    <p class="tap-seal-hint">Tap the wax seal to open</p>
+    <p class="tap-seal-hint">Tap the seal to open</p>
   </div>
 
   <!-- MAIN RECEPTION INVITATION SHELL -->
