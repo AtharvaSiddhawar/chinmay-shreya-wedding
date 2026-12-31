@@ -204,8 +204,8 @@ body {
   visibility: hidden;
   transform: scale(0.96);
   transition: opacity 1.2s ease 0.5s, transform 1.2s ease 0.5s, visibility 0s linear 0.5s;
-  -webkit-mask-image: radial-gradient(ellipse 70% 82% at 50% 58%, black 42%, transparent 88%);
-  mask-image: radial-gradient(ellipse 70% 82% at 50% 58%, black 42%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 86% at 50% 50%, black 52%, transparent 96%);
+  mask-image: radial-gradient(ellipse 78% 86% at 50% 50%, black 52%, transparent 96%);
 }
 
 .hero-stage.is-open .couple-stage-wrap {
@@ -219,7 +219,7 @@ body {
   width: 100%;
   height: auto;
   display: block;
-  mix-blend-mode: lighten;
+  border-radius: 14px;
 }
 
 /* Interactive Flowy Velvet Curtain Canvas */
