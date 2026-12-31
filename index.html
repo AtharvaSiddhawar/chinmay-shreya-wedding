@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinmay &amp; Shreya — Wedding Invitation | 15 February 2027</title>
+  <meta name="description" content="Together with their families, Chinmay & Shreya invite you to celebrate their wedding on 15 February 2027 in Yavatmal and reception on 20 February 2027 in Pune." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%236b0812' stroke='%23d6ac54' stroke-width='3'/><text x='32' y='40' font-family='Georgia,serif' font-size='22' fill='%23f9e7b2' text-anchor='middle'>C%26S</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Golden Dust & Ruby Stardust Canvas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <main class="invite-shell">
+    <!-- 1. VELVET CURTAIN HERO REVEAL -->
+    <section id="hero-stage" class="hero-stage" aria-label="Wedding Curtain Reveal">
+      <div class="spotlight-beam" aria-hidden="true"></div>
+      <div class="spotlight-floor-glow" aria-hidden="true"></div>
+
+      <div class="stage-content">
+        <p class="stage-kicker">Together with their families</p>
+        <h1 class="couple-title">
+          Chinmay<br />
+          <span class="amp">&amp;</span><br />
+          Shreya
+        </h1>
+        <p class="stage-subtitle">invite you to celebrate their wedding</p>
+        <p class="stage-date">15 · 02 · 2027</p>
+        <p class="stage-venue">Mayra Hall, Venetian Hotel, Yavatmal</p>
+      </div>
+
+      <!-- Seamless Couple on Spotlight Stage -->
+      <div class="couple-stage-wrap">
+        <img
+          src="assets/couple-stage.jpg"
+          alt="Chinmay and Shreya standing under a warm golden spotlight"
+          class="couple-stage-img"
+        />
+      </div>
+
+      <!-- Interactive Flowy Velvet Curtain Canvas -->
+      <canvas id="curtain-canvas" class="curtain-canvas" aria-hidden="true"></canvas>
+
+      <div id="curtain-hint" class="curtain-hint" aria-hidden="true">
+        <span>Drag or tap to part the curtains</span>
+      </div>
+
+      <button id="replay-curtains-btn" class="replay-curtains-btn" type="button" aria-label="Close and replay curtains">
+        Replay curtains
+      </button>
+
+      <a href="#letter-section" class="scroll-cue" aria-label="Scroll down">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- 2. LIQUID SILK WAVE & LACE ENVELOPE LETTER -->
+    <section id="letter-section" class="silk-section" aria-label="Invitation Letter">
+      <canvas id="silk-canvas" class="silk-canvas" aria-hidden="true"></canvas>
+
+      <div class="envelope-stage">
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Toggle invitation letter">
+          <div class="envelope-back"></div>
+
+          <article class="letter-card" aria-label="Personal Invitation">
+            <div class="letter-inner">
+              <p class="letter-salutation">Dear family and friends,</p>
+              <p class="letter-body">
+                Marriage is a sacred bond where two lives unite in love, warmth, and lifelong companionship.
+                With the blessings of our elders and loved ones,
+              </p>
+              <p class="letter-lineage">
+                <strong>Chinmay</strong><br />
+                <span>Son of Mrs. Pratibha &amp; Mr. Ajay Vijay Pavshettiwar</span><br />
+                <span class="lineage-sub">Grandson of Late Vijay Baburao Pavshettiwar · Kharadi, Pune</span>
+              </p>
+              <p class="letter-amp">&amp;</p>
+              <p class="letter-lineage">
+                <strong>Shreya</strong><br />
+                <span>Daughter of Mrs. Vishakha &amp; Mr. Laxmikant Pandurang Uttarwar</span><br />
+                <span class="lineage-sub">Granddaughter of Late Pandurang Sa. Uttarwar · Yavatmal</span>
+              </p>
+              <p class="letter-body">
+                warmly invite you to grace their wedding celebrations with your presence and blessings.
+              </p>
+              <p class="letter-signoff">With love, The Pavshettiwar &amp; Uttarwar Families</p>
+            </div>
+          </article>
+
+          <div class="envelope-pocket">
+            <svg class="envelope-lace-svg" viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,0 L180,115 L360,0" fill="none" stroke="rgba(249,231,178,0.65)" stroke-width="2" stroke-dasharray="4 4" />
+              <path d="M0,8 L180,123 L360,8" fill="none" stroke="rgba(214,172,84,0.45)" stroke-width="1.2" />
+            </svg>
+            <div class="lace-overlay"></div>
+          </div>
+
+          <div class="envelope-flap">
+            <div class="wax-monogram">C&amp;S</div>
+          </div>
+        </div>
+
+        <button id="toggle-envelope-btn" class="ghost-gold-btn" type="button">
+          Open the letter
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. SAVE THE DATE — 3D PAGE-FLIPPING CALENDAR -->
+    <section id="calendar-section" class="calendar-section" aria-label="Save the Date Calendar">
+      <h2 class="gold-script-heading reveal-up">Save the date</h2>
+      <p class="section-sub reveal-up">Turn the pages to our day</p>
+
+      <div class="calendar-wrapper reveal-up">
+        <!-- Hanging Golden Key Charm -->
+        <div class="key-charm" aria-hidden="true">
+          <div class="charm-ribbon"></div>
+          <div class="charm-ring"></div>
+          <svg class="charm-key" viewBox="0 0 36 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="16" r="10" stroke="url(#goldGrad)" stroke-width="2.5" />
+            <circle cx="18" cy="16" r="4" stroke="url(#goldGrad)" stroke-width="1.8" />
+            <path d="M18 26V72M18 58H26M18 66H24" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="36" y2="80" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F7E3A1" />
+                <stop offset="0.5" stop-color="#D4AF37" />
+                <stop offset="1" stop-color="#9A721E" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="calendar-book">
+          <div class="spiral-rings" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div id="calendar-page" class="calendar-page">
+            <div class="calendar-header">
+              <button id="cal-prev" class="cal-nav" type="button" aria-label="Previous month">&#8249;</button>
+              <div class="cal-month-wrap">
+                <h3 id="cal-month-title" class="cal-month-title">February</h3>
+                <span id="cal-year-label" class="cal-year-label">2027</span>
+              </div>
+              <button id="cal-next" class="cal-nav" type="button" aria-label="Next month">&#8250;</button>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+
+            <div id="cal-grid" class="cal-grid" role="grid" aria-label="Wedding Calendar"></div>
+
+            <div class="cal-legend">
+              <span><i class="dot-gold"></i> 14 · Simant Pujan &amp; Sangeet</span>
+              <span><i class="dot-ruby"></i> 15 · Shubh Vivah</span>
+              <span><i class="dot-outline"></i> 20 · Pune Reception</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scalloped Gold Lace Divider -->
+      <div class="lace-scallop-top" aria-hidden="true"></div>
+    </section>
+
+    <!-- 4. THE CELEBRATIONS — SEAMLESS IVORY PARCHMENT SCHEDULE -->
+    <section id="schedule-section" class="parchment-band" aria-label="Wedding Schedule">
+      <div class="parchment-inner">
+        <div class="date-banner reveal-up">
+          <p class="banner-date">Monday, 15 February 2027</p>
+          <p class="banner-sub">Shubh Vivah Muhurat at 10:52 AM</p>
+        </div>
+
+        <div class="countdown-wrap reveal-up" aria-label="Live countdown to wedding">
+          <p class="countdown-label">The Celebration Begins In</p>
+          <div class="countdown-grid">
+            <div class="cd-unit"><span id="cd-days">00</span><small>Days</small></div>
+            <div class="cd-unit"><span id="cd-hours">00</span><small>Hours</small></div>
+            <div class="cd-unit"><span id="cd-mins">00</span><small>Mins</small></div>
+            <div class="cd-unit"><span id="cd-secs">00</span><small>Secs</small></div>
+          </div>
+        </div>
+
+        <h2 class="ruby-script-heading reveal-up">The Celebrations</h2>
+        <p class="parchment-sub reveal-up">How our wedding festivities will unfold</p>
+
+        <ul class="timeline-list">
+          <li class="timeline-row reveal-up">
+            <div class="time-col">
+              <span class="time-day">Sun, Feb 14</span>
+              <span class="time-hour">5:00 PM</span>
+            </div>
+            <div class="event-col">
+              <h3 class="event-name">Simant Pujan</h3>
+              <p class="event-place">Mayra Hall, Venetian Hotel, Yavatmal</p>
+            </div>
+          </li>
+
+          <li class="timeline-row reveal-up">
+            <div class="time-col">
+              <span class="time-day">Sun, Feb 14</span>
+              <span class="time-hour">7:00 PM</span>
+            </div>
+            <div class="event-col">
+              <h3 class="event-name">Sangeet</h3>
+              <p class="event-place">Mayra Hall, Venetian Hotel, Yavatmal</p>
+            </div>
+          </li>
+
+          <li class="timeline-row featured-row reveal-up">
+            <div class="time-col">
+              <span class="time-day">Mon, Feb 15</span>
+              <span class="time-hour">10:52 AM</span>
+            </div>
+            <div class="event-col">
+              <h3 class="event-name">Shubh Vivah (Muhurat)</h3>
+              <p class="event-place">Mayra Hall, Venetian Hotel, Yavatmal</p>
+            </div>
+          </li>
+
+          <li class="timeline-row reveal-up">
+            <div class="time-col">
+              <span class="time-day">Mon, Feb 15</span>
+              <span class="time-hour">2:00 PM</span>
+            </div>
+            <div class="event-col">
+              <h3 class="event-name">Saptapadi</h3>
+              <p class="event-place">Mayra Hall, Venetian Hotel, Yavatmal</p>
+            </div>
+          </li>
+
+          <li class="timeline-row reveal-up">
+            <div class="time-col">
+              <span class="time-day">Sat, Feb 20</span>
+              <span class="time-hour">7:00 PM</span>
+            </div>
+            <div class="event-col">
+              <h3 class="event-name">Reception (Swagat Samarambh)</h3>
+              <p class="event-place">Seasons 24 Banquet Hall No. 1, Wagholi, Pune · Till 10:30 PM</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lace-scallop-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 5. WHERE — VENUE & ILLUSTRATED MAP -->
+    <section id="where-section" class="where-section" aria-label="Venue and Directions">
+      <h2 class="gold-script-heading reveal-up">Where</h2>
+
+      <div class="venue-arch-wrap reveal-up">
+        <img
+          src="assets/venue-ballroom.jpg"
+          alt="Grand wedding banquet hall"
+          class="venue-arch-img"
+        />
+      </div>
+
+      <div class="venue-tabs reveal-up" role="tablist" aria-label="Select celebration venue">
+        <button id="tab-yavatmal" class="venue-tab active" type="button" role="tab" aria-selected="true">
+          Wedding · Yavatmal
+        </button>
+        <button id="tab-pune" class="venue-tab" type="button" role="tab" aria-selected="false">
+          Reception · Pune
+        </button>
+      </div>
+
+      <div class="venue-details reveal-up">
+        <h3 id="venue-name" class="venue-name">Mayra Hall, Venetian Hotel</h3>
+        <p id="venue-address" class="venue-address">Jamb Chouphuli, Wadgaon Road, Yavatmal – 442301</p>
+
+        <a
+          id="venue-directions"
+          class="directions-btn"
+          href="https://www.google.com/maps/search/?api=1&query=Venetian+Hotel+Wadgaon+Road+Yavatmal"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get directions
+        </a>
+
+        <!-- Illustrated Vintage Parchment Map -->
+        <div class="vintage-map">
+          <svg class="map-roads-svg" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="360" height="150" fill="#efe2c9" />
+            <path d="M-10,120 Q90,95 180,75 T370,35" stroke="#d5be95" stroke-width="10" fill="none" />
+            <path d="M-10,120 Q90,95 180,75 T370,35" stroke="#fff8ea" stroke-width="2" fill="none" />
+            <path d="M60,-10 Q110,70 180,75 T290,160" stroke="#d5be95" stroke-width="7" fill="none" />
+            <path d="M250,-10 Q220,55 180,75 T110,160" stroke="#e2ceb0" stroke-width="5" fill="none" />
+          </svg>
+          <div class="map-pin">
+            <span class="pin-pulse"></span>
+            <span class="pin-dot"></span>
+            <span id="map-pin-label" class="pin-label">Mayra Hall, Venetian Hotel</span>
+          </div>
+          <span id="map-city-watermark" class="map-watermark">YAVATMAL</span>
+        </div>
+
+        <div class="venue-info-grid">
+          <div class="info-box">
+            <h4>Ceremony</h4>
+            <p id="info-left">Feb 14 (5 PM &amp; 7 PM) &amp; Feb 15 (10:52 AM &amp; 2 PM)</p>
+          </div>
+          <div class="info-box">
+            <h4>Contact</h4>
+            <p id="info-right">+91 9881500073<br />+91 9561124496</p>
+          </div>
+        </div>
+
+        <a href="#rsvp-section" class="ruby-cta-btn">Reply to the invitation</a>
+      </div>
+    </section>
+
+    <!-- 6. DRESS CODE & BLESSINGS -->
+    <section id="attire-section" class="attire-section" aria-label="Dress Code">
+      <div class="crest-monogram reveal-up">C &amp; S</div>
+
+      <div class="attire-notes reveal-up">
+        <p><strong>For Guests:</strong> Traditional Indian Festive or Formal Attire in rich tones of ruby, velvet, champagne, or gold.</p>
+        <p><strong>Blessings Only:</strong> Kindly note that no gifts or cash envelopes (Aher) will be accepted.</p>
+      </div>
+
+      <a href="#rsvp-section" class="ruby-cta-btn reveal-up">Reply to the invitation</a>
+
+      <div class="lace-scallop-top" aria-hidden="true"></div>
+    </section>
+
+    <!-- 7. KINDLY NOTE & WILL YOU JOIN US? RSVP -->
+    <section id="rsvp-section" class="parchment-band rsvp-band" aria-label="RSVP">
+      <div class="parchment-inner">
+        <div class="notes-block reveal-up">
+          <h3 class="note-heading">Blessings &amp; Presence</h3>
+          <p class="note-copy">
+            Your love, warmth, and blessings are the greatest gifts we could ask for. Kindly note that no Aher or gifts will be accepted.
+          </p>
+
+          <h3 class="note-heading">Arrival Note</h3>
+          <p class="note-copy">
+            We warmly encourage arriving 15 minutes prior to the Shubh Vivah Muhurat at 10:52 AM on Monday, 15 February 2027.
+          </p>
+        </div>
+
+        <h2 class="ruby-script-heading rsvp-heading reveal-up">Will you join us?</h2>
+
+        <form id="rsvp-form" class="rsvp-form reveal-up">
+          <div class="form-field">
+            <label for="guest-name">Full Name</label>
+            <input id="guest-name" name="name" type="text" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-field">
+            <label for="attendance">Will you be attending?</label>
+            <select id="attendance" name="attendance" required>
+              <option value="yes">Joyfully accepts</option>
+              <option value="no">Regretfully declines</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="events">Celebrations Attending</label>
+            <select id="events" name="events">
+              <option value="both">Both Yavatmal Wedding &amp; Pune Reception</option>
+              <option value="yavatmal">Yavatmal Wedding (Feb 14–15)</option>
+              <option value="pune">Pune Reception (Feb 20)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="guests-count">Number of Guests</label>
+            <input id="guests-count" name="guests" type="number" min="1" max="15" value="2" required />
+          </div>
+
+          <button id="rsvp-submit-btn" type="submit" class="ruby-cta-btn full-width">
+            Reply to the invitation
+          </button>
+        </form>
+
+        <div id="rsvp-confirmation" class="rsvp-confirmation hidden" role="status">
+          <p class="confirm-script">Thank You!</p>
+          <p id="confirm-message" class="confirm-text"></p>
+          <button id="rsvp-reset-btn" type="button" class="ghost-ruby-btn">Update response</button>
+        </div>
+      </div>
+
+      <div class="lace-scallop-bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 8. RUBY STARDUST FINALE FOOTER -->
+    <footer class="stardust-footer">
+      <p class="footer-names">Chinmay &amp; Shreya</p>
+      <p class="footer-date">15 · 02 · 2027</p>
+      <p class="footer-families">Pavshettiwar &amp; Uttarwar Families</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
