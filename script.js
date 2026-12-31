@@ -525,6 +525,10 @@ document.addEventListener('DOMContentLoaded', () => {
       confirmThanks: 'धन्यवाद!',
       rsvpReset: 'माहिती बदला',
       footerFamilies: 'समस्त पबशेट्टीवार व उत्तरवार परिवार',
+      nimantrakTitle: '✽ निमंत्रक ✽',
+      nimantrak1: 'श्री. संजय विजय पबशेट्टीवार',
+      nimantrak2: 'श्री. अभय विजय पबशेट्टीवार',
+      nimantrak3: 'श्री. अजय विजय पबशेट्टीवार',
     },
     en: {
       heroKicker: 'Together with their families',
@@ -592,6 +596,10 @@ document.addEventListener('DOMContentLoaded', () => {
       confirmThanks: 'Thank You!',
       rsvpReset: 'Update response',
       footerFamilies: 'Pabshettiwar & Uttarwar Families',
+      nimantrakTitle: '✽ Hosts (Nimantrak) ✽',
+      nimantrak1: 'Mr. Sanjay Vijay Pabshettiwar',
+      nimantrak2: 'Mr. Abhay Vijay Pabshettiwar',
+      nimantrak3: 'Mr. Ajay Vijay Pabshettiwar',
     },
   };
 

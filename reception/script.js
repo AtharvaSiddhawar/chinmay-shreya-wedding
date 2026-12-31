@@ -253,6 +253,10 @@ document.addEventListener('DOMContentLoaded', () => {
       lblGuests: 'पाहुण्यांची संख्या',
       rsvpSubmit: 'निमंत्रणाला उत्तर पाठवा',
       confirmThanks: 'धन्यवाद!',
+      nimantrakTitle: '✽ निमंत्रक ✽',
+      nimantrak1: 'श्री. संजय विजय पबशेट्टीवार',
+      nimantrak2: 'श्री. अभय विजय पबशेट्टीवार',
+      nimantrak3: 'श्री. अजय विजय पबशेट्टीवार',
     },
     en: {
       heroKicker: 'Reception Celebration',
@@ -302,6 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
       lblGuests: 'Number of Guests Attending',
       rsvpSubmit: 'Send Confirmation',
       confirmThanks: 'Thank You!',
+      nimantrakTitle: '✽ Hosts (Nimantrak) ✽',
+      nimantrak1: 'Mr. Sanjay Vijay Pabshettiwar',
+      nimantrak2: 'Mr. Abhay Vijay Pabshettiwar',
+      nimantrak3: 'Mr. Ajay Vijay Pabshettiwar',
     },
   };
 
