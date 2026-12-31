@@ -15,22 +15,40 @@
   <!-- Continuous Floating Rose Petals & Golden Pollen Canvas -->
   <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
-  <!-- 1. EMBOSSED ENVELOPE & GOLD WAX SEAL INTRO -->
+  <!-- 1. REAL 3D HINGED-FLAP EMBOSSED ENVELOPE INTRO -->
   <div id="wax-intro" class="wax-intro" aria-label="Reception envelope introduction">
-    <div class="envelope-bg"></div>
-    <div class="envelope-flap-top" aria-hidden="true"></div>
-    <div class="envelope-flap-bottom" aria-hidden="true"></div>
-    <svg class="envelope-lines" viewBox="0 0 400 700" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="0" y1="0" x2="200" y2="350" stroke="rgba(232,196,122,0.55)" stroke-width="1.5" />
-      <line x1="400" y1="0" x2="200" y2="350" stroke="rgba(232,196,122,0.55)" stroke-width="1.5" />
-      <line x1="0" y1="700" x2="200" y2="350" stroke="rgba(232,196,122,0.45)" stroke-width="1.5" />
-      <line x1="400" y1="700" x2="200" y2="350" stroke="rgba(232,196,122,0.45)" stroke-width="1.5" />
-    </svg>
-    <div class="light-burst" aria-hidden="true"></div>
-    <button id="open-seal-btn" class="gold-wax-seal" type="button" aria-label="Tap wax seal to open reception invitation">
-      <span class="seal-halo" aria-hidden="true"></span>
-      <span>C &amp; S</span>
-    </button>
+    <div class="intro-ambient-glow" aria-hidden="true"></div>
+
+    <div id="envelope-3d" class="envelope-3d">
+      <div class="env-back"></div>
+
+      <!-- Inner Sliding Ivory Invitation Card -->
+      <div class="env-letter-peek">
+        <p class="peek-kicker">Swagat Samarambh</p>
+        <p class="peek-names">Chinmay &amp; Shreya</p>
+        <p class="peek-date">20 · 02 · 2027 · PUNE</p>
+      </div>
+
+      <!-- Left, Right & Bottom Envelope Folds -->
+      <div class="env-fold-left" aria-hidden="true"></div>
+      <div class="env-fold-right" aria-hidden="true"></div>
+      <div class="env-fold-bottom" aria-hidden="true"></div>
+
+      <!-- Real 3D Hinged Top Triangular Flap -->
+      <div id="env-top-flap" class="env-top-flap">
+        <div class="flap-front">
+          <div class="flap-border"></div>
+        </div>
+        <div class="flap-back"></div>
+        <button id="open-seal-btn" class="gold-wax-seal" type="button" aria-label="Tap wax seal to open reception invitation">
+          <span class="seal-halo" aria-hidden="true"></span>
+          <span>C &amp; S</span>
+        </button>
+      </div>
+
+      <div class="light-burst" aria-hidden="true"></div>
+    </div>
+
     <p class="tap-seal-hint">Tap the wax seal to open</p>
   </div>
 
@@ -47,7 +65,7 @@
           <span class="arch-amp">&amp;</span><br />
           Shreya
         </h1>
-        <p class="arch-scroll-cue hero-fade">Scroll down</p>
+        <p class="arch-scroll-cue hero-fade">Scroll to explore ↓</p>
       </div>
 
       <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient music">
@@ -55,14 +73,17 @@
       </button>
     </section>
 
-    <!-- 3. RECEPTION INVITATION & LIVE COUNTDOWN -->
+    <!-- 3. A NEW BEGINNING — POETIC WELCOME & LIVE COUNTDOWN -->
     <section class="invite-intro-section" aria-label="Reception Invitation and Countdown">
+      <p class="section-eyebrow reveal-float">Swagat Samarambh</p>
       <h2 class="burgundy-script reveal-float">Chinmay &amp; Shreya</h2>
-      <p class="invite-lead reveal-float">warmly invite you to their</p>
+      <p class="invite-verse reveal-float">
+        “Seven sacred vows of Saptapadi have begun a brand new journey —<br />
+        tonight we gather in joy to welcome the newlyweds!”
+      </p>
       <p class="invite-formal reveal-float">
-        Wedding Reception (Swagat Samarambh)<br />
-        as we celebrate their new journey together.<br />
-        Hosted by the Pabshettiwar Family.
+        Together with <strong>The Pabshettiwar Family</strong>, we warmly invite you to grace
+        our Wedding Reception with your presence and blessings.
       </p>
 
       <div class="countdown-block reveal-float">
@@ -79,9 +100,36 @@
       </div>
     </section>
 
-    <!-- 4. SCHEDULE OF EVENTS (RECEPTION ONLY) -->
+    <!-- 4. SAVE THE EVENING — FEBRUARY 2027 MINI CALENDAR -->
+    <section class="calendar-band" aria-label="Save the Evening Calendar">
+      <h2 class="burgundy-script reveal-float">Save the Evening</h2>
+      <p class="band-sub reveal-float">Saturday, 20 February 2027 · 7:00 PM onwards</p>
+
+      <div class="mini-cal-card reveal-scale">
+        <div class="mini-cal-head">
+          <span>February</span>
+          <small>2027</small>
+        </div>
+        <div class="mini-cal-days" aria-hidden="true">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div id="mini-cal-grid" class="mini-cal-grid"></div>
+      </div>
+
+      <a
+        class="gold-pill-btn reveal-float"
+        href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Chinmay+%26+Shreya+Wedding+Reception&dates=20270220T133000Z/20270220T170000Z&details=Swagat+Samarambh+hosted+by+the+Pabshettiwar+Family&location=Seasons+24+Banquet+Hall+No.+1%2C+Wagholi%2C+Pune"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        + Add to Google Calendar
+      </a>
+    </section>
+
+    <!-- 5. SELF-DRAWING SCHEDULE OF EVENTS (RECEPTION ONLY) -->
     <section id="rec-schedule" class="schedule-section" aria-label="Reception Schedule of Events">
-      <h2 class="burgundy-script reveal-float">Schedule of Events</h2>
+      <h2 class="burgundy-script reveal-float">Evening Timeline</h2>
+      <p class="band-sub reveal-float">How our celebration unfolds</p>
 
       <div class="vertical-timeline">
         <div class="tl-axis" aria-hidden="true"></div>
@@ -89,13 +137,19 @@
         <div class="tl-item reveal-tl">
           <span class="tl-time">7:00 PM</span>
           <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-title">Guest Arrival &amp; Welcome</span>
+          <div class="tl-content">
+            <strong>Warm Welcome &amp; Mocktails</strong>
+            <small>Floral foyer greeting &amp; photo moments</small>
+          </div>
         </div>
 
         <div class="tl-item reveal-tl">
           <span class="tl-time">7:30 PM</span>
           <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-title">Grand Entrance of Newlyweds</span>
+          <div class="tl-content">
+            <strong>Grand Entrance</strong>
+            <small>Welcoming Chinmay &amp; Shreya</small>
+          </div>
         </div>
 
         <div class="tl-rose-divider reveal-rose" aria-hidden="true">✿</div>
@@ -103,26 +157,36 @@
         <div class="tl-item reveal-tl">
           <span class="tl-time">8:00 PM</span>
           <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-title">Blessings &amp; Greetings</span>
+          <div class="tl-content">
+            <strong>Blessings &amp; Portraits</strong>
+            <small>Stage greetings with family &amp; friends</small>
+          </div>
         </div>
 
         <div class="tl-item reveal-tl">
           <span class="tl-time">8:30 PM</span>
           <span class="tl-dot" aria-hidden="true"></span>
-          <span class="tl-title">Dinner &amp; Celebrations<br /><small>Till 10:30 PM</small></span>
+          <div class="tl-content">
+            <strong>Royal Dinner &amp; Music</strong>
+            <small>Festive feast till 10:30 PM</small>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. LOCATION — SEASONS 24 BANQUET HALL, WAGHOLI, PUNE -->
+    <!-- 6. LOCATION — SEASONS 24 BANQUET HALL, WAGHOLI, PUNE -->
     <section class="location-section" aria-label="Reception Location">
-      <h2 class="burgundy-script reveal-float">Location</h2>
-      <p class="loc-date reveal-float">Saturday, February 20, 2027 at 7:00 PM – 10:30 PM</p>
+      <h2 class="burgundy-script reveal-float">The Venue</h2>
+      <p class="loc-date reveal-float">Saturday, February 20, 2027 · 7:00 PM – 10:30 PM</p>
       <p class="loc-address reveal-float">
         <strong>Seasons 24 Banquet Hall No. 1</strong><br />
-        Opp. Wagheshwar Temple, Pune-Nagar Road, Wagholi, Pune&nbsp;–&nbsp;412&nbsp;207<br />
-        Contact: +91 9881500073 / +91 9561124496
+        Opp. Wagheshwar Temple, Pune-Nagar Road, Wagholi, Pune&nbsp;–&nbsp;412&nbsp;207
       </p>
+
+      <div class="contact-pills reveal-float">
+        <a href="tel:+919881500073" class="contact-pill">📞 +91 9881500073</a>
+        <a href="tel:+919561124496" class="contact-pill">📞 +91 9561124496</a>
+      </div>
 
       <div class="venue-art-wrap reveal-scale">
         <img src="assets/venue-watercolor.jpg" alt="Seasons 24 Banquet Hall illustration" class="venue-art-img" />
@@ -136,7 +200,7 @@
             rel="noopener noreferrer"
             class="open-maps-link"
           >
-            Open in Maps ↗
+            Open in Google Maps ↗
           </a>
         </div>
         <div class="map-graphic">
@@ -156,18 +220,37 @@
       </div>
     </section>
 
-    <!-- 6. DRESS CODE -->
+    <!-- 7. DRESS CODE & ATTIRE PALETTE -->
     <section class="dresscode-section" aria-label="Dress Code">
       <h2 class="burgundy-script reveal-float">Dress Code</h2>
       <p class="dresscode-copy reveal-float">
-        We kindly ask guests to adorn Rose Gold, Burgundy, and Warm Ivory tones for the reception celebration.
+        We kindly invite guests to adorn Rose Gold, Burgundy, and Warm Ivory tones for the evening.
       </p>
+      <div class="palette-pills reveal-float" aria-hidden="true">
+        <span class="pal-pill pal-rosegold">Rose Gold</span>
+        <span class="pal-pill pal-burgundy">Burgundy</span>
+        <span class="pal-pill pal-ivory">Warm Ivory</span>
+      </div>
       <div class="dresscode-art-wrap reveal-scale">
         <img src="assets/dresscode-guests.jpg" alt="Reception attire color palette illustration" class="dresscode-art-img" />
       </div>
     </section>
 
-    <!-- 7. CONFIRM YOUR ATTENDANCE — WAX SEAL RSVP -->
+    <!-- 8. INTERACTIVE GUESTBOOK & WISHES -->
+    <section class="wishes-section" aria-label="Guestbook Wishes">
+      <h2 class="burgundy-script reveal-float">Send Your Wishes</h2>
+      <p class="band-sub reveal-float">Leave a warm blessing for the newlyweds</p>
+
+      <form id="wish-form" class="wish-form reveal-float">
+        <input id="wish-author" type="text" maxlength="50" placeholder="Your name" required />
+        <input id="wish-note" type="text" maxlength="160" placeholder="Write a short blessing for Chinmay & Shreya..." required />
+        <button type="submit" class="wish-submit-btn">Post Blessing ✨</button>
+      </form>
+
+      <div id="wishes-list" class="wishes-list reveal-float"></div>
+    </section>
+
+    <!-- 9. CONFIRM YOUR ATTENDANCE — WAX SEAL RSVP & JUVO STUDIOS -->
     <section class="rsvp-section" aria-label="Confirm Your Attendance">
       <h2 class="burgundy-script reveal-float">Confirm Your Attendance</h2>
       <p class="rsvp-subtitle reveal-float">
@@ -190,9 +273,13 @@
 
       <footer class="studio-credit reveal-float">
         <p class="studio-name">JUVO STUDIOS</p>
-        <a href="https://juvostudios.vercel.app" target="_blank" rel="noopener noreferrer" class="studio-link">
-          https://juvostudios.vercel.app
-        </a>
+        <p class="studio-tagline">
+          Crafted with elegance · Visit
+          <a href="https://juvostudios.vercel.app" target="_blank" rel="noopener noreferrer" class="studio-link">
+            https://juvostudios.vercel.app
+          </a>
+          to create bespoke digital invitations like this.
+        </p>
       </footer>
     </section>
   </main>

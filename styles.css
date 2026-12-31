@@ -1418,18 +1418,29 @@ body {
 
 .studio-name {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.32em;
   color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.studio-tagline {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  line-height: 1.55;
+  color: rgba(249, 231, 178, 0.72);
+  max-width: 300px;
 }
 
 .studio-link {
   font-family: var(--font-sans);
-  font-size: 0.68rem;
-  color: rgba(249, 231, 178, 0.75);
-  text-decoration: none;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  letter-spacing: 0.02em;
   transition: color 0.25s ease;
 }
 

@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pCtx = petalCanvas.getContext('2d');
   let burstParticles = [];
 
-  const ambientPetals = Array.from({ length: 34 }, (_, idx) => ({
+  const ambientPetals = Array.from({ length: 38 }, (_, idx) => ({
     x: Math.random(),
     y: Math.random(),
     size: idx % 3 === 0 ? Math.random() * 4.5 + 3.5 : Math.random() * 2 + 1,
@@ -23,11 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', resizePetalCanvas);
   resizePetalCanvas();
 
-  function triggerBurst(originX, originY, count = 90) {
+  function triggerBurst(originX, originY, count = 100) {
     const colors = ['#f3dc9f', '#c99d49', '#7a1824', '#e8b4b8'];
     for (let i = 0; i < count; i += 1) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 6 + 1.5;
+      const speed = Math.random() * 6.5 + 1.5;
       burstParticles.push({
         x: originX,
         y: originY,
@@ -90,26 +90,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   requestAnimationFrame(animatePetals);
 
-  // 2. WAX SEAL ENVELOPE INTRO WITH LIGHT & PETAL BURST
+  // 2. REAL 3D HINGED-FLAP ENVELOPE & WAX SEAL REVEAL
   const waxIntro = document.getElementById('wax-intro');
   const openSealBtn = document.getElementById('open-seal-btn');
 
   function openSealIntro() {
     if (waxIntro.classList.contains('is-bursting')) return;
     const rect = openSealBtn.getBoundingClientRect();
-    triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 110);
+    triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 120);
     waxIntro.classList.add('is-bursting');
     setTimeout(() => {
       waxIntro.classList.add('is-opened');
       document.body.classList.add('is-revealed');
-    }, 650);
+    }, 1250);
   }
 
   openSealBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     openSealIntro();
   });
-
   waxIntro.addEventListener('click', openSealIntro);
 
   // 3. SCROLL-TRIGGERED FLOWY REVEALS + SELF-DRAWING TIMELINE
@@ -122,11 +121,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -10px 0px' }
+    { threshold: 0.06, rootMargin: '0px 0px -10px 0px' }
   );
   scrollEls.forEach((el) => scrollObserver.observe(el));
 
-  // 4. AMBIENT ROMANTIC MUSIC TOGGLE (Web Audio API)
+  // 4. FEBRUARY 2027 MINI CALENDAR (HIGHLIGHTING FEB 20)
+  const miniCalGrid = document.getElementById('mini-cal-grid');
+  // Feb 1, 2027 is Monday (index 1)
+  for (let i = 0; i < 1; i += 1) {
+    const empty = document.createElement('div');
+    empty.className = 'mini-cal-cell';
+    miniCalGrid.appendChild(empty);
+  }
+  for (let d = 1; d <= 28; d += 1) {
+    const cell = document.createElement('div');
+    cell.className = 'mini-cal-cell';
+    if (d === 20) cell.classList.add('is-target');
+    cell.textContent = String(d);
+    miniCalGrid.appendChild(cell);
+  }
+
+  // 5. AMBIENT ROMANTIC MUSIC TOGGLE (Web Audio API)
   const musicToggle = document.getElementById('music-toggle');
   let audioCtx = null;
   let musicInterval = null;
@@ -172,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 5. LIVE COUNTDOWN TO RECEPTION (20 FEBRUARY 2027, 7:00 PM IST)
+  // 6. LIVE COUNTDOWN TO RECEPTION (20 FEBRUARY 2027, 7:00 PM IST)
   const cdDays = document.getElementById('cd-days');
   const cdHours = document.getElementById('cd-hours');
   const cdMins = document.getElementById('cd-mins');
@@ -198,7 +213,56 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 6. RSVP WAX-SEAL MODAL + BURST
+  // 7. INTERACTIVE GUESTBOOK & WISHES WALL
+  const wishForm = document.getElementById('wish-form');
+  const wishesList = document.getElementById('wishes-list');
+  const defaultWishes = [
+    { author: 'Pabshettiwar Family', note: 'Wishing Chinmay & Shreya a lifetime of love, laughter, and togetherness!' },
+    { author: 'Arnav, Anika & Ovi', note: 'So excited to celebrate with our favorite couple in Pune!' },
+  ];
+
+  function renderWishes(items) {
+    wishesList.textContent = '';
+    items.forEach((w) => {
+      const card = document.createElement('div');
+      card.className = 'wish-card';
+      const p = document.createElement('p');
+      p.textContent = `“${w.note}”`;
+      const span = document.createElement('span');
+      span.textContent = `— ${w.author}`;
+      card.appendChild(p);
+      card.appendChild(span);
+      wishesList.appendChild(card);
+    });
+  }
+
+  let savedWishes = defaultWishes;
+  try {
+    const raw = localStorage.getItem('cs_reception_wishes');
+    if (raw) savedWishes = JSON.parse(raw);
+  } catch (_) {
+    savedWishes = defaultWishes;
+  }
+  renderWishes(savedWishes);
+
+  wishForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const author = document.getElementById('wish-author').value.trim();
+    const note = document.getElementById('wish-note').value.trim();
+    if (!author || !note) return;
+
+    savedWishes = [{ author, note }, ...savedWishes].slice(0, 6);
+    try {
+      localStorage.setItem('cs_reception_wishes', JSON.stringify(savedWishes));
+    } catch (_) {
+      // Ignore storage quota errors
+    }
+    renderWishes(savedWishes);
+    wishForm.reset();
+    triggerBurst(window.innerWidth / 2, window.innerHeight * 0.55, 65);
+  });
+
+  // 8. RSVP WAX-SEAL MODAL + BURST
   const openModalBtn = document.getElementById('open-rsvp-modal-btn');
   const closeModalBtn = document.getElementById('close-rsvp-modal-btn');
   const modalBackdrop = document.getElementById('modal-backdrop');
@@ -207,13 +271,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const recConfirm = document.getElementById('rec-confirmation');
   const recConfirmMsg = document.getElementById('rec-confirm-msg');
 
-  function openModal() {
-    rsvpModal.classList.remove('hidden');
-  }
-
-  function closeModal() {
-    rsvpModal.classList.add('hidden');
-  }
+  function openModal() { rsvpModal.classList.remove('hidden'); }
+  function closeModal() { rsvpModal.classList.add('hidden'); }
 
   openModalBtn.addEventListener('click', openModal);
   closeModalBtn.addEventListener('click', closeModal);
@@ -227,7 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (attending === 'yes') {
       recConfirmMsg.textContent = `We are delighted to welcome ${name} (${guests} guest${guests === '1' ? '' : 's'}) to Chinmay & Shreya's Reception on Saturday, 20 February 2027 at Seasons 24 Banquet Hall No. 1, Pune.`;
-      triggerBurst(window.innerWidth / 2, window.innerHeight / 2, 120);
+      triggerBurst(window.innerWidth / 2, window.innerHeight / 2, 130);
     } else {
       recConfirmMsg.textContent = `Thank you for letting us know, ${name}. You will be missed at the reception, and we are grateful for your warm blessings.`;
     }
