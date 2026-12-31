@@ -136,21 +136,51 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   scrollEls.forEach((el) => scrollObserver.observe(el));
 
-  // 4. FEBRUARY 2027 MINI CALENDAR (HIGHLIGHTING FEB 20)
+  // 4. 3D AUTO-FLIPPING MINI CALENDAR (JAN 2027 -> FEB 2027)
+  const miniCalPage = document.getElementById('mini-cal-page');
+  const miniCalMonth = document.getElementById('mini-cal-month');
+  const miniCalYear = document.getElementById('mini-cal-year');
   const miniCalGrid = document.getElementById('mini-cal-grid');
-  // Feb 1, 2027 is Monday (index 1)
-  for (let i = 0; i < 1; i += 1) {
-    const empty = document.createElement('div');
-    empty.className = 'mini-cal-cell';
-    miniCalGrid.appendChild(empty);
+  const miniCalCard = document.getElementById('rec-cal-card');
+
+  function renderMiniCal(monthName, year, startDay, days, targetDay) {
+    miniCalMonth.textContent = monthName;
+    miniCalYear.textContent = String(year);
+    miniCalGrid.textContent = '';
+    for (let i = 0; i < startDay; i += 1) {
+      const empty = document.createElement('div');
+      empty.className = 'mini-cal-cell';
+      miniCalGrid.appendChild(empty);
+    }
+    for (let d = 1; d <= days; d += 1) {
+      const cell = document.createElement('div');
+      cell.className = 'mini-cal-cell';
+      if (d === targetDay) cell.classList.add('is-target');
+      cell.textContent = String(d);
+      miniCalGrid.appendChild(cell);
+    }
   }
-  for (let d = 1; d <= 28; d += 1) {
-    const cell = document.createElement('div');
-    cell.className = 'mini-cal-cell';
-    if (d === 20) cell.classList.add('is-target');
-    cell.textContent = String(d);
-    miniCalGrid.appendChild(cell);
-  }
+
+  renderMiniCal('January', 2027, 5, 31, null);
+  let miniCalFlipped = false;
+  const miniCalObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !miniCalFlipped) {
+          miniCalFlipped = true;
+          setTimeout(() => {
+            miniCalPage.classList.add('is-flipping');
+            setTimeout(() => {
+              renderMiniCal('February', 2027, 1, 28, 20);
+              miniCalPage.classList.remove('is-flipping');
+            }, 240);
+          }, 420);
+        }
+      });
+    },
+    { threshold: 0.35 }
+  );
+  miniCalObserver.observe(miniCalCard);
 
   // 5. MUSIC TOGGLE BUTTON
   musicToggle.addEventListener('click', () => {

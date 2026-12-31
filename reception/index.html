@@ -117,15 +117,20 @@
       <h2 class="burgundy-script reveal-float">Save the Evening</h2>
       <p class="band-sub reveal-float">Saturday, 20 February 2027 · 7:00 PM onwards</p>
 
-      <div class="mini-cal-card reveal-scale">
-        <div class="mini-cal-head">
-          <span>February</span>
-          <small>2027</small>
+      <div class="mini-cal-card reveal-scale" id="rec-cal-card">
+        <div class="mini-spiral-rings" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-        <div class="mini-cal-days" aria-hidden="true">
-          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        <div id="mini-cal-page" class="mini-cal-page">
+          <div class="mini-cal-head">
+            <span id="mini-cal-month">February</span>
+            <small id="mini-cal-year">2027</small>
+          </div>
+          <div class="mini-cal-days" aria-hidden="true">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div id="mini-cal-grid" class="mini-cal-grid"></div>
         </div>
-        <div id="mini-cal-grid" class="mini-cal-grid"></div>
       </div>
 
       <a
