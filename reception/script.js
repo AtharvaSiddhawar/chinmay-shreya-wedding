@@ -218,7 +218,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const wishesList = document.getElementById('wishes-list');
   const defaultWishes = [
     { author: 'Pabshettiwar Family', note: 'Wishing Chinmay & Shreya a lifetime of love, laughter, and togetherness!' },
-    { author: 'Arnav, Anika & Ovi', note: 'So excited to celebrate with our favorite couple in Pune!' },
   ];
 
   function renderWishes(items) {
