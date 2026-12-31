@@ -118,7 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   ['pointerdown', 'touchend', 'click', 'keydown'].forEach((evt) => {
-    document.addEventListener(evt, () => {
+    document.addEventListener(evt, (e) => {
+      if (e.target && e.target.closest && e.target.closest('#music-toggle')) return;
       if (!userMuted && bgMusic && bgMusic.paused) {
         startMusic();
       }

@@ -28,9 +28,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Unlock and play on ANY first tap/click anywhere on the page (until user mutes)
+  // Unlock and play on ANY first tap/click anywhere on the page (except #music-toggle which handles itself)
   ['pointerdown', 'touchend', 'click', 'keydown'].forEach((evt) => {
-    document.addEventListener(evt, () => {
+    document.addEventListener(evt, (e) => {
+      if (e.target && e.target.closest && e.target.closest('#music-toggle')) return;
       if (!userMuted && bgMusic && bgMusic.paused) {
         startMusic();
       }
