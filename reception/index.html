@@ -29,7 +29,7 @@
   <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
   <!-- Background Music (Karaoke Instrumental) -->
-  <audio id="bg-music" loop preload="auto">
+  <audio id="bg-music" loop preload="none">
     <source src="../assets/blue-yung-kai.mp3" type="audio/mpeg" />
   </audio>
 
@@ -37,6 +37,15 @@
   <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language to English">
     <span>English</span>
   </button>
+
+  <!-- Translucent Bilingual Scroll Down Overlay -->
+  <div id="scroll-overlay" class="scroll-overlay" aria-hidden="true">
+    <div class="scroll-overlay-inner">
+      <p class="so-en">Scroll down</p>
+      <p class="so-mr">खाली स्क्रोल करा</p>
+      <span class="so-arrow">↓</span>
+    </div>
+  </div>
 
   <!-- 1. FULL-SCREEN 4-TRIANGLE EMBOSSED ENVELOPE & GOLD WAX SEAL INTRO (No line below seal) -->
   <div id="wax-intro" class="wax-intro" aria-label="स्वागत समारंभ निमंत्रण">
