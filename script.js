@@ -81,14 +81,43 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', resizeCurtainCanvas);
   resizeCurtainCanvas();
 
+  const scrollOverlay = document.getElementById('scroll-overlay');
+  let scrollOverlayTimer = null;
+
+  function showScrollOverlay() {
+    if (!scrollOverlay) return;
+    clearTimeout(scrollOverlayTimer);
+    scrollOverlay.classList.add('is-active');
+    scrollOverlayTimer = setTimeout(() => {
+      scrollOverlay.classList.remove('is-active');
+    }, 2400);
+  }
+
+  function hideScrollOverlay() {
+    if (!scrollOverlay) return;
+    clearTimeout(scrollOverlayTimer);
+    scrollOverlay.classList.remove('is-active');
+  }
+
+  if (scrollOverlay) {
+    scrollOverlay.addEventListener('click', hideScrollOverlay);
+    window.addEventListener('scroll', hideScrollOverlay, { passive: true });
+    window.addEventListener('touchmove', hideScrollOverlay, { passive: true });
+  }
+
   function openCurtains() {
+    const wasOpen = heroStage.classList.contains('is-open');
     targetOpenProgress = 1;
     heroStage.classList.add('is-open');
+    if (!wasOpen) {
+      setTimeout(showScrollOverlay, 600);
+    }
   }
 
   function closeCurtains() {
     targetOpenProgress = 0;
     heroStage.classList.remove('is-open');
+    hideScrollOverlay();
   }
 
   // Auto-part after 2s if not opened manually
@@ -257,19 +286,27 @@ document.addEventListener('DOMContentLoaded', () => {
     curtainCtx.fillRect(0, 0, w, 70);
   }
 
+  let heroVisible = true;
+  const heroVisObserver = new IntersectionObserver((entries) => {
+    heroVisible = entries[0].isIntersecting;
+  }, { threshold: 0.01 });
+  heroVisObserver.observe(heroStage);
+
   function animateCurtains() {
-    curtainTime += 0.024;
-    pointerRipple *= 0.94;
+    if (heroVisible) {
+      curtainTime += 0.024;
+      pointerRipple *= 0.94;
 
-    if (!isDragging) {
-      const force = (targetOpenProgress - curtainOpenProgress) * 0.065;
-      curtainVelocity = (curtainVelocity + force) * 0.78;
-      curtainOpenProgress = Math.max(0, Math.min(1, curtainOpenProgress + curtainVelocity));
+      if (!isDragging) {
+        const force = (targetOpenProgress - curtainOpenProgress) * 0.065;
+        curtainVelocity = (curtainVelocity + force) * 0.78;
+        curtainOpenProgress = Math.max(0, Math.min(1, curtainOpenProgress + curtainVelocity));
+      }
+
+      curtainCtx.clearRect(0, 0, curtainCanvas.width, curtainCanvas.height);
+      drawVelvetPanel('left', curtainOpenProgress);
+      drawVelvetPanel('right', curtainOpenProgress);
     }
-
-    curtainCtx.clearRect(0, 0, curtainCanvas.width, curtainCanvas.height);
-    drawVelvetPanel('left', curtainOpenProgress);
-    drawVelvetPanel('right', curtainOpenProgress);
 
     requestAnimationFrame(animateCurtains);
   }
@@ -297,10 +334,15 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // 2. REAL-TIME ANIMATED LIQUID SILK CANVAS
+  // 2. REAL-TIME ANIMATED LIQUID SILK CANVAS (pauses when off-screen)
   const silkCanvas = document.getElementById('silk-canvas');
   const silkCtx = silkCanvas.getContext('2d');
   let silkTime = 0;
+  let silkVisible = false;
+  const silkVisObserver = new IntersectionObserver((entries) => {
+    silkVisible = entries[0].isIntersecting;
+  }, { threshold: 0.01 });
+  silkVisObserver.observe(silkCanvas.parentElement);
 
   function resizeSilk() {
     const rect = silkCanvas.parentElement.getBoundingClientRect();
@@ -311,39 +353,40 @@ document.addEventListener('DOMContentLoaded', () => {
   resizeSilk();
 
   function drawSilk() {
-    const w = silkCanvas.width;
-    const h = silkCanvas.height;
-    silkTime += 0.015;
+    if (silkVisible) {
+      const w = silkCanvas.width;
+      const h = silkCanvas.height;
+      silkTime += 0.015;
 
-    const grad = silkCtx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#220105');
-    grad.addColorStop(0.45, '#59060f');
-    grad.addColorStop(0.8, '#380208');
-    grad.addColorStop(1, '#1b0104');
-    silkCtx.fillStyle = grad;
-    silkCtx.fillRect(0, 0, w, h);
+      const grad = silkCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#220105');
+      grad.addColorStop(0.45, '#59060f');
+      grad.addColorStop(0.8, '#380208');
+      grad.addColorStop(1, '#1b0104');
+      silkCtx.fillStyle = grad;
+      silkCtx.fillRect(0, 0, w, h);
 
-    // Draw flowing specular crimson silk ribbons
-    for (let i = 0; i < 6; i += 1) {
-      silkCtx.beginPath();
-      const baseY = (h / 6) * i + 25;
-      silkCtx.moveTo(0, baseY);
-      for (let x = 0; x <= w; x += 18) {
-        const wave =
-          Math.sin(x * 0.012 + silkTime + i * 0.9) * 24 +
-          Math.cos(x * 0.02 - silkTime * 0.7 + i) * 12;
-        silkCtx.lineTo(x, baseY + wave);
+      for (let i = 0; i < 6; i += 1) {
+        silkCtx.beginPath();
+        const baseY = (h / 6) * i + 25;
+        silkCtx.moveTo(0, baseY);
+        for (let x = 0; x <= w; x += 22) {
+          const wave =
+            Math.sin(x * 0.012 + silkTime + i * 0.9) * 24 +
+            Math.cos(x * 0.02 - silkTime * 0.7 + i) * 12;
+          silkCtx.lineTo(x, baseY + wave);
+        }
+        silkCtx.lineTo(w, h);
+        silkCtx.lineTo(0, h);
+        silkCtx.closePath();
+
+        const ribbonGrad = silkCtx.createLinearGradient(0, baseY - 30, 0, baseY + 70);
+        ribbonGrad.addColorStop(0, i % 2 === 0 ? 'rgba(175, 24, 38, 0.24)' : 'rgba(120, 10, 22, 0.28)');
+        ribbonGrad.addColorStop(0.5, 'rgba(255, 160, 140, 0.06)');
+        ribbonGrad.addColorStop(1, 'rgba(30, 2, 6, 0.02)');
+        silkCtx.fillStyle = ribbonGrad;
+        silkCtx.fill();
       }
-      silkCtx.lineTo(w, h);
-      silkCtx.lineTo(0, h);
-      silkCtx.closePath();
-
-      const ribbonGrad = silkCtx.createLinearGradient(0, baseY - 30, 0, baseY + 70);
-      ribbonGrad.addColorStop(0, i % 2 === 0 ? 'rgba(175, 24, 38, 0.24)' : 'rgba(120, 10, 22, 0.28)');
-      ribbonGrad.addColorStop(0.5, 'rgba(255, 160, 140, 0.06)');
-      ribbonGrad.addColorStop(1, 'rgba(30, 2, 6, 0.02)');
-      silkCtx.fillStyle = ribbonGrad;
-      silkCtx.fill();
     }
 
     requestAnimationFrame(drawSilk);

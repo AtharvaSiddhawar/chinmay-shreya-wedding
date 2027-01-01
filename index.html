@@ -28,8 +28,8 @@
   <!-- Ambient Golden Dust & Ruby Stardust Canvas -->
   <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
 
-  <!-- Background Music (Blue - Yung Kai Instrumental) -->
-  <audio id="bg-music" loop preload="auto">
+  <!-- Background Music (Blue - Yung Kai Karaoke) -->
+  <audio id="bg-music" loop preload="none">
     <source src="assets/blue-yung-kai.mp3" type="audio/mpeg" />
   </audio>
   <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="संगीत चालू किंवा बंद करा">
@@ -38,6 +38,15 @@
   <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language to English">
     <span>English</span>
   </button>
+
+  <!-- Translucent Bilingual Scroll Down Overlay -->
+  <div id="scroll-overlay" class="scroll-overlay" aria-hidden="true">
+    <div class="scroll-overlay-inner">
+      <p class="so-en">Scroll down</p>
+      <p class="so-mr">खाली स्क्रोल करा</p>
+      <span class="so-arrow">↓</span>
+    </div>
+  </div>
 
   <main class="invite-shell">
     <!-- 1. VELVET CURTAIN HERO REVEAL -->

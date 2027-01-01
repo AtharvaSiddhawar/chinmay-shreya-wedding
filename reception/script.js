@@ -137,6 +137,30 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('pagehide', stopMusicOnLeave);
   window.addEventListener('beforeunload', stopMusicOnLeave);
 
+  const scrollOverlay = document.getElementById('scroll-overlay');
+  let scrollOverlayTimer = null;
+
+  function showScrollOverlay() {
+    if (!scrollOverlay) return;
+    clearTimeout(scrollOverlayTimer);
+    scrollOverlay.classList.add('is-active');
+    scrollOverlayTimer = setTimeout(() => {
+      scrollOverlay.classList.remove('is-active');
+    }, 2400);
+  }
+
+  function hideScrollOverlay() {
+    if (!scrollOverlay) return;
+    clearTimeout(scrollOverlayTimer);
+    scrollOverlay.classList.remove('is-active');
+  }
+
+  if (scrollOverlay) {
+    scrollOverlay.addEventListener('click', hideScrollOverlay);
+    window.addEventListener('scroll', hideScrollOverlay, { passive: true });
+    window.addEventListener('touchmove', hideScrollOverlay, { passive: true });
+  }
+
   function openSealIntro() {
     startMusic();
     if (waxIntro.classList.contains('is-bursting')) return;
@@ -146,6 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       waxIntro.classList.add('is-opened');
       document.body.classList.add('is-revealed');
+      setTimeout(showScrollOverlay, 250);
     }, 1250);
   }
 
