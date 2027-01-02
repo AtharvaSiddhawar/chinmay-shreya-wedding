@@ -929,20 +929,22 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   requestAnimationFrame(animateSparkles);
 
-  // 9. AUTO-SCROLL GUIDED TOUR WITH FINGER-INTERRUPT PAUSE & RESUME
+  // 9. BUTTER-SMOOTH AUTO-SCROLL WITH FINGER-INTERRUPT PAUSE & RESUME
   let autoScrollEnabled = false;
   let userInteracting = false;
   let resumeTimer = null;
   let lastFrameTs = 0;
+  let virtualScrollY = 0;
   let autoOpenedLetter = false;
-  const SCROLL_SPEED_PX_PER_SEC = 52;
+  const SCROLL_SPEED_PX_PER_SEC = 85;
 
-  function pauseAutoScroll(resumeDelay = 2400) {
+  function pauseAutoScroll(resumeDelay = 2000) {
     userInteracting = true;
     clearTimeout(resumeTimer);
     resumeTimer = setTimeout(() => {
       const activeTag = document.activeElement ? document.activeElement.tagName : '';
       if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) {
+        virtualScrollY = window.scrollY;
         userInteracting = false;
         lastFrameTs = performance.now();
       }
@@ -951,12 +953,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   ['touchstart', 'wheel', 'mousedown'].forEach((evt) => {
     window.addEventListener(evt, () => {
-      if (autoScrollEnabled) pauseAutoScroll(2600);
+      if (autoScrollEnabled) pauseAutoScroll(2200);
     }, { passive: true });
   });
 
   window.addEventListener('touchend', () => {
-    if (autoScrollEnabled) pauseAutoScroll(2000);
+    if (autoScrollEnabled) pauseAutoScroll(1800);
   }, { passive: true });
 
   document.addEventListener('focusin', (e) => {
@@ -967,7 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('focusout', () => {
-    if (autoScrollEnabled) pauseAutoScroll(2500);
+    if (autoScrollEnabled) pauseAutoScroll(2000);
   });
 
   function autoScrollStep(ts) {
@@ -977,8 +979,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (autoScrollEnabled && !userInteracting && heroStage.classList.contains('is-open')) {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (window.scrollY < maxScroll - 2) {
-        window.scrollBy(0, SCROLL_SPEED_PX_PER_SEC * dt);
+      if (virtualScrollY < maxScroll - 2) {
+        virtualScrollY = Math.min(maxScroll, virtualScrollY + SCROLL_SPEED_PX_PER_SEC * dt);
+        window.scrollTo({ top: virtualScrollY, behavior: 'instant' });
 
         // Auto-open the envelope letter when scrolled into view
         if (!autoOpenedLetter) {
@@ -998,9 +1001,10 @@ document.addEventListener('DOMContentLoaded', () => {
   openCurtains = function patchedOpenCurtains() {
     originalOpenCurtains();
     setTimeout(() => {
+      virtualScrollY = window.scrollY;
       autoScrollEnabled = true;
       lastFrameTs = performance.now();
-    }, 2800);
+    }, 2600);
   };
   requestAnimationFrame(autoScrollStep);
 });

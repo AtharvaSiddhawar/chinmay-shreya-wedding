@@ -24,7 +24,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #120103;
   color: var(--ivory);
   font-family: var(--font-serif);
@@ -1563,8 +1562,7 @@ body {
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid rgba(249, 231, 178, 0.65);
-  background: rgba(36, 2, 6, 0.82);
-  backdrop-filter: blur(8px);
+  background: rgba(36, 2, 6, 0.92);
   color: var(--gold-light);
   font-family: var(--font-sans);
   font-size: 0.68rem;
