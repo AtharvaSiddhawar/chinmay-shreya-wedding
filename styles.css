@@ -333,9 +333,10 @@ body {
    ========================================================= */
 .silk-section {
   position: relative;
-  padding: 110px 20px 88px;
+  padding: 150px 20px 88px;
   background: #2b0207;
   overflow: hidden;
+  z-index: 4;
 }
 
 .silk-canvas {
@@ -361,14 +362,14 @@ body {
   width: 100%;
   max-width: 360px;
   height: 235px;
-  margin-top: 130px;
+  margin-top: 110px;
   cursor: pointer;
   perspective: 1100px;
   transition: margin-top 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .envelope.is-open {
-  margin-top: 390px;
+  margin-top: 410px;
 }
 
 .envelope-back {
@@ -398,7 +399,7 @@ body {
 }
 
 .envelope.is-open .letter-card {
-  transform: translateY(-235px);
+  transform: translateY(-215px);
   height: auto;
   min-height: 415px;
   overflow: visible;

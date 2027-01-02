@@ -121,13 +121,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Auto-part after 2s if not opened manually
-  let autoOpenTimer = setTimeout(openCurtains, 2000);
+  let autoOpenTimer = setTimeout(() => openCurtains(), 2000);
 
   replayCurtainsBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     clearTimeout(autoOpenTimer);
     closeCurtains();
-    autoOpenTimer = setTimeout(openCurtains, 2000);
+    autoOpenTimer = setTimeout(() => openCurtains(), 2000);
   });
 
   function getClientX(e) {
@@ -928,4 +928,79 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(animateSparkles);
   }
   requestAnimationFrame(animateSparkles);
+
+  // 9. AUTO-SCROLL GUIDED TOUR WITH FINGER-INTERRUPT PAUSE & RESUME
+  let autoScrollEnabled = false;
+  let userInteracting = false;
+  let resumeTimer = null;
+  let lastFrameTs = 0;
+  let autoOpenedLetter = false;
+  const SCROLL_SPEED_PX_PER_SEC = 52;
+
+  function pauseAutoScroll(resumeDelay = 2400) {
+    userInteracting = true;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) {
+        userInteracting = false;
+        lastFrameTs = performance.now();
+      }
+    }, resumeDelay);
+  }
+
+  ['touchstart', 'wheel', 'mousedown'].forEach((evt) => {
+    window.addEventListener(evt, () => {
+      if (autoScrollEnabled) pauseAutoScroll(2600);
+    }, { passive: true });
+  });
+
+  window.addEventListener('touchend', () => {
+    if (autoScrollEnabled) pauseAutoScroll(2000);
+  }, { passive: true });
+
+  document.addEventListener('focusin', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+      userInteracting = true;
+      clearTimeout(resumeTimer);
+    }
+  });
+
+  document.addEventListener('focusout', () => {
+    if (autoScrollEnabled) pauseAutoScroll(2500);
+  });
+
+  function autoScrollStep(ts) {
+    if (!lastFrameTs) lastFrameTs = ts;
+    const dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
+    lastFrameTs = ts;
+
+    if (autoScrollEnabled && !userInteracting && heroStage.classList.contains('is-open')) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY < maxScroll - 2) {
+        window.scrollBy(0, SCROLL_SPEED_PX_PER_SEC * dt);
+
+        // Auto-open the envelope letter when scrolled into view
+        if (!autoOpenedLetter) {
+          const envRect = envelope.getBoundingClientRect();
+          if (envRect.top < window.innerHeight * 0.72) {
+            autoOpenedLetter = true;
+            setEnvelopeOpen(true);
+          }
+        }
+      }
+    }
+    requestAnimationFrame(autoScrollStep);
+  }
+
+  // Start auto-scroll shortly after curtains open
+  const originalOpenCurtains = openCurtains;
+  openCurtains = function patchedOpenCurtains() {
+    originalOpenCurtains();
+    setTimeout(() => {
+      autoScrollEnabled = true;
+      lastFrameTs = performance.now();
+    }, 2800);
+  };
+  requestAnimationFrame(autoScrollStep);
 });
