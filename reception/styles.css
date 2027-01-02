@@ -386,6 +386,32 @@ body.is-revealed .arch-scroll-cue.hero-fade { transition-delay: 0.45s; }
   animation: pulseNote 1.8s infinite;
 }
 
+.music-toggle.needs-tap::before {
+  content: 'Tap for ♫';
+  position: absolute;
+  right: 54px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(59, 38, 29, 0.94);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  animation: musicTapCue 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes musicTapCue {
+  0%, 100% { opacity: 0.85; transform: translateY(-50%) scale(1); }
+  50% { opacity: 1; transform: translateY(-50%) scale(1.05); }
+}
+
 @keyframes pulseNote {
   0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(122, 24, 36, 0.5); }
   50% { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(122, 24, 36, 0); }

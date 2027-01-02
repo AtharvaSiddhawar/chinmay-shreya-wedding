@@ -8,28 +8,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const musicToggle = document.getElementById('music-toggle');
   let userMuted = false;
 
+  function syncMusicUI() {
+    if (!bgMusic || !musicToggle) return;
+    const playingUnmuted = !bgMusic.paused && !bgMusic.muted && bgMusic.volume > 0;
+    musicToggle.classList.toggle('is-playing', playingUnmuted);
+    musicToggle.setAttribute('aria-pressed', playingUnmuted ? 'true' : 'false');
+    musicToggle.classList.toggle('needs-tap', !playingUnmuted && !userMuted);
+  }
+
   if (bgMusic) {
     bgMusic.volume = 0.75;
-    bgMusic.addEventListener('play', () => {
-      musicToggle.classList.add('is-playing');
-      musicToggle.setAttribute('aria-pressed', 'true');
-    });
-    bgMusic.addEventListener('pause', () => {
-      musicToggle.classList.remove('is-playing');
-      musicToggle.setAttribute('aria-pressed', 'false');
-    });
+    bgMusic.addEventListener('play', syncMusicUI);
+    bgMusic.addEventListener('pause', syncMusicUI);
+    bgMusic.addEventListener('volumechange', syncMusicUI);
   }
 
   function startMusic() {
     if (!bgMusic || userMuted) return;
     bgMusic.muted = false;
-    if (!bgMusic.paused) return;
+    if (!bgMusic.paused) {
+      syncMusicUI();
+      return;
+    }
     const p = bgMusic.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => {
+    if (p && typeof p.then === 'function') {
+      p.then(() => {
+        syncMusicUI();
+      }).catch(() => {
         // Fallback: start muted if browser blocks unmuted autoplay, then unmute on first gesture
         bgMusic.muted = true;
         bgMusic.play().catch(() => {});
+        syncMusicUI();
       });
     }
   }
@@ -45,7 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!userMuted && bgMusic) {
         if (bgMusic.muted || bgMusic.paused) {
           bgMusic.muted = false;
-          bgMusic.play().catch(() => {});
+          bgMusic.play().then(syncMusicUI).catch(() => {});
+          syncMusicUI();
         }
       }
     }, { passive: true });
@@ -53,13 +63,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   musicToggle.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (bgMusic.paused) {
+    if (bgMusic.paused || bgMusic.muted) {
       userMuted = false;
-      bgMusic.play().catch(() => {});
+      bgMusic.muted = false;
+      bgMusic.play().then(syncMusicUI).catch(() => {});
     } else {
       userMuted = true;
       bgMusic.pause();
     }
+    syncMusicUI();
   });
 
   // Pause music immediately when leaving, minimizing, or closing the tab/app
