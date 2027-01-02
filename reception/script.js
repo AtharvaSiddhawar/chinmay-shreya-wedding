@@ -110,18 +110,29 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function startMusic() {
-    if (!bgMusic || userMuted || !bgMusic.paused) return;
+    if (!bgMusic || userMuted) return;
+    bgMusic.muted = false;
+    if (!bgMusic.paused) return;
     const p = bgMusic.play();
     if (p && typeof p.catch === 'function') {
-      p.catch(() => {});
+      p.catch(() => {
+        bgMusic.muted = true;
+        bgMusic.play().catch(() => {});
+      });
     }
   }
 
-  ['pointerdown', 'touchend', 'click', 'keydown'].forEach((evt) => {
+  startMusic();
+  window.addEventListener('load', startMusic, { once: true });
+
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((evt) => {
     document.addEventListener(evt, (e) => {
       if (e.target && e.target.closest && e.target.closest('#music-toggle')) return;
-      if (!userMuted && bgMusic && bgMusic.paused) {
-        startMusic();
+      if (!userMuted && bgMusic) {
+        if (bgMusic.muted || bgMusic.paused) {
+          bgMusic.muted = false;
+          bgMusic.play().catch(() => {});
+        }
       }
     }, { passive: true });
   });
@@ -174,11 +185,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1250);
   }
 
+  // Auto-open reception flap after 1s even if user doesn't tap
+  const autoSealTimer = setTimeout(openSealIntro, 1000);
+
   openSealBtn.addEventListener('click', (e) => {
     e.stopPropagation();
+    clearTimeout(autoSealTimer);
     openSealIntro();
   });
-  waxIntro.addEventListener('click', openSealIntro);
+  waxIntro.addEventListener('click', () => {
+    clearTimeout(autoSealTimer);
+    openSealIntro();
+  });
 
   // 3. SCROLL-TRIGGERED FLOWY REVEALS + SELF-DRAWING TIMELINE (RE-TRIGGERS ON RESCROLL)
   const scrollEls = document.querySelectorAll('.reveal-float, .reveal-scale, .reveal-tl, .reveal-rose, #rec-schedule');

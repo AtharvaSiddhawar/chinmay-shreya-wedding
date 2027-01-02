@@ -21,19 +21,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function startMusic() {
-    if (!bgMusic || userMuted || !bgMusic.paused) return;
+    if (!bgMusic || userMuted) return;
+    bgMusic.muted = false;
+    if (!bgMusic.paused) return;
     const p = bgMusic.play();
     if (p && typeof p.catch === 'function') {
-      p.catch(() => {});
+      p.catch(() => {
+        // Fallback: start muted if browser blocks unmuted autoplay, then unmute on first gesture
+        bgMusic.muted = true;
+        bgMusic.play().catch(() => {});
+      });
     }
   }
 
-  // Unlock and play on ANY first tap/click anywhere on the page (except #music-toggle which handles itself)
-  ['pointerdown', 'touchend', 'click', 'keydown'].forEach((evt) => {
+  // Attempt immediate autoplay on link open (works where browser policy permits)
+  startMusic();
+  window.addEventListener('load', startMusic, { once: true });
+
+  // Unlock/unmute on ANY first gesture anywhere on the page (except #music-toggle)
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach((evt) => {
     document.addEventListener(evt, (e) => {
       if (e.target && e.target.closest && e.target.closest('#music-toggle')) return;
-      if (!userMuted && bgMusic && bgMusic.paused) {
-        startMusic();
+      if (!userMuted && bgMusic) {
+        if (bgMusic.muted || bgMusic.paused) {
+          bgMusic.muted = false;
+          bgMusic.play().catch(() => {});
+        }
       }
     }, { passive: true });
   });
@@ -760,8 +773,27 @@ document.addEventListener('DOMContentLoaded', () => {
     mapWatermarkEl.textContent = v.watermark;
   }
 
-  tabYavatmal.addEventListener('click', () => selectVenue('yavatmal'));
-  tabPune.addEventListener('click', () => selectVenue('pune'));
+  let userClickedVenue = false;
+  tabYavatmal.addEventListener('click', () => { userClickedVenue = true; selectVenue('yavatmal'); });
+  tabPune.addEventListener('click', () => { userClickedVenue = true; selectVenue('pune'); });
+
+  const whereSection = document.getElementById('where-section');
+  let venueAutoTimer = null;
+  if (whereSection) {
+    const whereObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !userClickedVenue) {
+        clearTimeout(venueAutoTimer);
+        venueAutoTimer = setTimeout(() => {
+          if (!userClickedVenue) {
+            selectVenue(currentVenueKey === 'yavatmal' ? 'pune' : 'yavatmal');
+          }
+        }, 2800);
+      } else {
+        clearTimeout(venueAutoTimer);
+      }
+    }, { threshold: 0.35 });
+    whereObserver.observe(whereSection);
+  }
 
   const langToggleBtn = document.getElementById('lang-toggle');
   function applyLanguage(lang) {
