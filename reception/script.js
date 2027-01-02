@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollOverlay.classList.add('is-active');
     scrollOverlayTimer = setTimeout(() => {
       scrollOverlay.classList.remove('is-active');
-    }, 2400);
+    }, 1000);
   }
 
   function hideScrollOverlay() {
@@ -516,15 +516,16 @@ document.addEventListener('DOMContentLoaded', () => {
     recConfirm.classList.remove('hidden');
   });
 
-  // 9. BUTTER-SMOOTH AUTO-SCROLL WITH FINGER-INTERRUPT PAUSE & RESUME
+  // 9. 120FPS BUTTER-SMOOTH AUTO-SCROLL WITH 1S FINGER-INTERRUPT RESUME
   let autoScrollEnabled = false;
   let userInteracting = false;
   let resumeTimer = null;
   let lastFrameTs = 0;
+  let scrollStartTs = 0;
   let virtualScrollY = 0;
-  const SCROLL_SPEED_PX_PER_SEC = 85;
+  const SCROLL_SPEED_PX_PER_SEC = 105;
 
-  function pauseAutoScroll(resumeDelay = 2000) {
+  function pauseAutoScroll(resumeDelay = 1000) {
     userInteracting = true;
     clearTimeout(resumeTimer);
     resumeTimer = setTimeout(() => {
@@ -534,18 +535,19 @@ document.addEventListener('DOMContentLoaded', () => {
         virtualScrollY = window.scrollY;
         userInteracting = false;
         lastFrameTs = performance.now();
+        scrollStartTs = lastFrameTs;
       }
     }, resumeDelay);
   }
 
   ['touchstart', 'wheel', 'mousedown'].forEach((evt) => {
     window.addEventListener(evt, () => {
-      if (autoScrollEnabled) pauseAutoScroll(2200);
+      if (autoScrollEnabled) pauseAutoScroll(1000);
     }, { passive: true });
   });
 
   window.addEventListener('touchend', () => {
-    if (autoScrollEnabled) pauseAutoScroll(1800);
+    if (autoScrollEnabled) pauseAutoScroll(1000);
   }, { passive: true });
 
   document.addEventListener('focusin', (e) => {
@@ -556,33 +558,36 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('focusout', () => {
-    if (autoScrollEnabled) pauseAutoScroll(2000);
+    if (autoScrollEnabled) pauseAutoScroll(1000);
   });
 
   function autoScrollStep(ts) {
     if (!lastFrameTs) lastFrameTs = ts;
-    const dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
+    const dt = Math.min(0.032, (ts - lastFrameTs) / 1000);
     lastFrameTs = ts;
 
     const modalOpen = !rsvpModal.classList.contains('hidden');
     if (autoScrollEnabled && !userInteracting && !modalOpen && document.body.classList.contains('is-revealed')) {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       if (virtualScrollY < maxScroll - 2) {
-        virtualScrollY = Math.min(maxScroll, virtualScrollY + SCROLL_SPEED_PX_PER_SEC * dt);
+        const ramp = Math.min(1, (ts - scrollStartTs) / 600);
+        const speed = SCROLL_SPEED_PX_PER_SEC * (0.25 + 0.75 * ramp);
+        virtualScrollY = Math.min(maxScroll, virtualScrollY + speed * dt);
         window.scrollTo({ top: virtualScrollY, behavior: 'instant' });
       }
     }
     requestAnimationFrame(autoScrollStep);
   }
 
-  // Start auto-scroll after wax seal opens & scroll-down cue settles
+  // Start auto-scroll 1s after wax seal opens
   const revealObserver = new MutationObserver(() => {
     if (document.body.classList.contains('is-revealed') && !autoScrollEnabled) {
       setTimeout(() => {
         virtualScrollY = window.scrollY;
         autoScrollEnabled = true;
         lastFrameTs = performance.now();
-      }, 2200);
+        scrollStartTs = lastFrameTs;
+      }, 1000);
     }
   });
   revealObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
